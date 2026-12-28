@@ -107,8 +107,8 @@ async def test_paging_stops_on_empty_page(svc, monkeypatch):
     svc.vehicles = minis(3)
     real = svc.search
 
-    def lying(request):
-        resp = real(request)
+    def lying(request, stock=None):
+        resp = real(request, stock)
         data = resp.json()
         data["metadata"]["totalCount"] = 50
         if "startIndex=0" not in str(request.url):
@@ -118,8 +118,8 @@ async def test_paging_stops_on_empty_page(svc, monkeypatch):
     monkeypatch.setattr(svc, "search", lying)
     r = await server.search_cars(brand="MINI")
     assert r["fetched_from_service"] == 3
-    posts = [q for q in svc.requests if q.method == "POST"]
-    assert len(posts) == 2
+    posts = [q for q in svc.requests if q.method == "POST" and "vehiclefinder_uc" in str(q.url)]
+    assert len(posts) == 2  # first page + one empty page, then it stops
 
 
 async def test_dealer_errors_are_ignored(svc, monkeypatch):
@@ -190,3 +190,53 @@ async def test_single_sided_price_filter(svc):
     assert svc.bodies[0]["searchContext"][0]["price"] == [{"maxValue": {"amount": 30000, "currency": "EUR"}}]
     await server.search_cars(brand="MINI", price_min=5)
     assert svc.bodies[1]["searchContext"][0]["price"] == [{"minValue": {"amount": 5, "currency": "EUR"}}]
+
+
+def mini_instance_stock():
+    shared = load("mini_aceman_e.json")  # in both finders
+    young = make_vehicle("mini_aceman_e.json", "bornem-1", name="BMW Belgium Luxembourg NV/SA",
+                         postcode="2880", town="Bornem", street="Lodderstraat 16", reg="2026-06-29")
+    unregistered = make_vehicle("mini_aceman_e.json", "new-1")
+    unregistered["ordering"]["retailData"]["initialRegistrationDate"] = None
+    return [shared, young, unregistered]
+
+
+async def test_mini_cars_also_come_from_the_mini_finder(svc):
+    svc.mini_vehicles = mini_instance_stock()
+    r = await server.search_cars(brand="MINI", fuel="elektrisch", postcode="2590", radius_km=50)
+    ids = [c["id"] for c in r["cars"]]
+    assert sorted(ids) == sorted([ACEMAN, "bornem-1"])  # merged, no duplicate, no unregistered new car
+    by = {c["id"]: c for c in r["cars"]}
+    assert by[ACEMAN]["source"] == "bmw.be" and by["bornem-1"]["source"] == "mini.be"
+    assert by["bornem-1"]["url"].startswith("https://www.mini.be/")
+    ctx = svc.mini_bodies[0]["searchContext"][0]
+    assert ctx["initialRegistrationDateRanges"] == [{"minValue": "2000-01-01"}]
+    assert ctx["brands"] == {"value": ["MINI"]}
+    assert r["service_total"] == 1 + 2
+
+
+async def test_bmw_search_skips_the_mini_finder(svc):
+    svc.mini_vehicles = mini_instance_stock()
+    await server.search_cars(brand="BMW")
+    assert not [q for q in svc.requests if "vehicle_finder?" in str(q.url)]
+
+
+async def test_year_filter_replaces_the_registration_guard(svc):
+    svc.mini_vehicles = mini_instance_stock()
+    await server.search_cars(brand="MINI", year_min=2026)
+    assert svc.mini_bodies[0]["searchContext"][0]["initialRegistrationDateRanges"] == [{"minValue": "2026-01-01"}]
+
+
+async def test_mini_finder_truncation_is_reported(svc, monkeypatch):
+    svc.vehicles = []
+    svc.mini_vehicles = minis(30, reg="2025-01-01")
+    monkeypatch.setattr(server, "MAX_PAGES", 1)
+    r = await server.search_cars(brand="MINI")
+    assert r["fetched_from_service"] == 12 and "warning" in r
+
+
+async def test_get_car_falls_back_to_the_mini_finder(svc):
+    v = make_vehicle("mini_aceman_e.json", "00000000-0000-0000-0000-00000000b0b0", reg="2026-01-01")
+    svc.mini_vehicles = [v]
+    d = await server.get_car("00000000-0000-0000-0000-00000000b0b0")
+    assert d["source"] == "mini.be"
