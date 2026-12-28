@@ -9,7 +9,7 @@ from bmw_mini_uc_mcp import client as client_mod
 from bmw_mini_uc_mcp import server
 from bmw_mini_uc_mcp.client import Client
 
-from .fake_service import VALID_KEY, FakeService
+from .fake_service import VALID_KEY, FakeService, make_vehicle
 
 scenarios("search.feature", "details.feature", "api_key.feature")
 
@@ -24,6 +24,14 @@ def ctx(monkeypatch):
 @given("the stock contains the MINI Aceman E at Ottevaere Hever and a petrol BMW X1 in Turnhout")
 def stock(ctx, monkeypatch):
     ctx["svc"] = FakeService()
+    monkeypatch.setattr(server, "client", Client(transport=ctx["svc"].transport()))
+
+
+@given(parsers.parse('the stock contains a MINI with only the option "{option}"'))
+def mini_with_option(ctx, monkeypatch, option):
+    v = make_vehicle("mini_aceman_e.json", "00000000-0000-0000-0000-000000000099")
+    v["vehicleSpecification"]["modelAndOption"]["equipments"] = {"S08SL": {"name": {"nl_BE": option}}}
+    ctx["svc"] = FakeService([v])
     monkeypatch.setattr(server, "client", Client(transport=ctx["svc"].transport()))
 
 
@@ -102,6 +110,11 @@ def flag_value(ctx, flag, value):
 def warranty(ctx, months, programme):
     assert ctx["car"]["warranty"]["months"] == months
     assert ctx["car"]["warranty"]["programme"] == programme
+
+
+@then(parsers.parse("the braked towing capacity is {kg:d} kg"))
+def towing(ctx, kg):
+    assert ctx["car"]["technical"]["towing_braked_kg"] == kg
 
 
 @then("the server uses the new key")
