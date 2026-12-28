@@ -72,7 +72,7 @@ A search for electric cars within 50 km of a postcode takes about a minute the f
 ## Development
 
 ```bash
-uv run pytest -q                        # offline unit tests on fixtures
+uv run pytest -q --cov                  # offline unit + BDD tests, 100% line/branch coverage gate
 uv run python scripts/stdio_smoke.py    # live test over stdio (2590 Berlaar, 50 km, electric)
 ```
 
