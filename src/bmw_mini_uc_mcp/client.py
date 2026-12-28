@@ -1,0 +1,148 @@
+"""HTTP access to the BMW "stock locator" data service behind bmw.be.
+
+- One request at a time, at least MIN_INTERVAL_S apart (default 1.1 s).
+- Responses are cached in memory (search pages 15 min, dealers/config 12 h).
+- The API key is read from the vehicle-finder page config and refreshed
+  automatically when the service rejects it.
+
+Everything downloaded here is untrusted data. It is only parsed as JSON or
+scanned with regular expressions, never executed.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import time
+from typing import Any
+
+import httpx
+
+from . import parse
+
+PAGE_URL = os.environ.get("BMWUC_PAGE_URL", "https://www.bmw.be/nl-be/sl/vehiclefinder_uc")
+# Last key seen in the page config (2026-12-28). Only used when the page
+# cannot be read; a fresh key is always tried first.
+FALLBACK_CONFIG = {
+    "baseUrl": "https://stolo-data-service.prod.stolo.eu-central-1.aws.bmw.cloud",
+    "apiKey": os.environ.get("BMWUC_API_KEY", "7f665f5b3cb8fe8e83293052367c575f666078b87570d5557f02f248ec98"),
+    "locale": "nl-be",
+    "instanceName": "vehiclefinder_uc",
+}
+USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+# The bmw.be CDN resets connections from clients that do not look like a browser.
+PAGE_HEADERS = {
+    "User-Agent": USER_AGENT,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "nl-BE,nl;q=0.9,en;q=0.8",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Site": "none",
+    "Upgrade-Insecure-Requests": "1",
+}
+MIN_INTERVAL_S = float(os.environ.get("BMWUC_MIN_INTERVAL_S", "1.1"))
+SEARCH_TTL_S = float(os.environ.get("BMWUC_CACHE_TTL_S", "900"))
+LONG_TTL_S = 12 * 3600
+MAX_BYTES = 20 * 1024 * 1024
+PAGE_SIZE = 12  # the service rejects maxResults > 12
+
+
+class ApiError(RuntimeError):
+    pass
+
+
+class Client:
+    def __init__(self) -> None:
+        self._http: httpx.AsyncClient | None = None
+        self._lock = asyncio.Lock()
+        self._last = 0.0
+        self._cache: dict[str, tuple[float, Any]] = {}
+        self._config: dict[str, str] | None = None
+        self._config_at = 0.0
+        self.config_source = "none"
+
+    def _client(self) -> httpx.AsyncClient:
+        if self._http is None:
+            self._http = httpx.AsyncClient(timeout=httpx.Timeout(45.0, connect=15.0), follow_redirects=True)
+        return self._http
+
+    async def _request(self, method: str, url: str, **kw: Any) -> httpx.Response:
+        async with self._lock:
+            wait = MIN_INTERVAL_S - (time.monotonic() - self._last)
+            if wait > 0:
+                await asyncio.sleep(wait)
+            try:
+                return await self._client().request(method, url, **kw)
+            finally:
+                self._last = time.monotonic()
+
+    def _cached(self, key: str, ttl: float) -> Any | None:
+        hit = self._cache.get(key)
+        if hit and time.monotonic() - hit[0] < ttl:
+            return hit[1]
+        return None
+
+    async def config(self, force: bool = False) -> dict[str, str]:
+        if self._config and not force and time.monotonic() - self._config_at < LONG_TTL_S:
+            return self._config
+        try:
+            resp = await self._request("GET", PAGE_URL, headers=PAGE_HEADERS)
+            if resp.status_code != 200:
+                raise ApiError(f"HTTP {resp.status_code} for {PAGE_URL}")
+            if len(resp.content) > MAX_BYTES:
+                raise ApiError("vehicle-finder page too large")
+            cfg = parse.extract_data_service_config(resp.text)
+            if not cfg:
+                raise ApiError("no dataService config found in the vehicle-finder page")
+            self._config, self.config_source = cfg, "page"
+        except (httpx.HTTPError, ApiError):
+            if self._config and not force:
+                return self._config
+            self._config, self.config_source = dict(FALLBACK_CONFIG), "fallback"
+        self._config_at = time.monotonic()
+        assert self._config is not None
+        return self._config
+
+    async def _call(self, method: str, path: str, body: Any = None, ttl: float = SEARCH_TTL_S) -> Any:
+        key = f"{method} {path} {json.dumps(body, sort_keys=True) if body is not None else ''}"
+        hit = self._cached(key, ttl)
+        if hit is not None:
+            return hit
+        for attempt in (1, 2):
+            cfg = await self.config(force=attempt == 2)
+            headers = {
+                "User-Agent": USER_AGENT,
+                "Accept": "*/*",
+                "Content-Type": "application/json",
+                "X-Api-Key": cfg["apiKey"],
+                "Origin": "https://www.bmw.be",
+                "Referer": "https://www.bmw.be/",
+            }
+            url = cfg["baseUrl"].rstrip("/") + path.format(locale=cfg["locale"], instance=cfg["instanceName"])
+            try:
+                resp = await self._request(method, url, headers=headers, json=body)
+            except httpx.HTTPError as e:
+                raise ApiError(f"network error for {url}: {e}") from None
+            if resp.status_code in (401, 403) and attempt == 1:
+                continue  # key rotated: re-read the page config and retry once
+            if resp.status_code not in (200, 201):
+                raise ApiError(f"HTTP {resp.status_code} from data service: {resp.text[:200]}")
+            if len(resp.content) > MAX_BYTES:
+                raise ApiError("data-service response too large")
+            data = resp.json()
+            self._cache[key] = (time.monotonic(), data)
+            return data
+        raise ApiError("data service rejected the API key, also after refreshing it")
+
+    async def search_page(self, context: dict[str, Any], start: int) -> dict[str, Any]:
+        path = f"/vehiclesearch/search/{{locale}}/{{instance}}?maxResults={PAGE_SIZE}&startIndex={int(start)}"
+        return await self._call("POST", path, {"searchContext": [context]})
+
+    async def dealers(self, category: str) -> list[dict[str, Any]]:
+        path = f"/dealer/showAll?country=BE&category={category}&clientid=66_STOCK_DLO&language=nl"
+        data = await self._call("GET", path, ttl=LONG_TTL_S)
+        return data.get("includedDealers", []) if isinstance(data, dict) else []
