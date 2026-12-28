@@ -56,7 +56,8 @@ class ApiError(RuntimeError):
 
 
 class Client:
-    def __init__(self) -> None:
+    def __init__(self, transport: httpx.AsyncBaseTransport | None = None) -> None:
+        self._transport = transport
         self._http: httpx.AsyncClient | None = None
         self._lock = asyncio.Lock()
         self._last = 0.0
@@ -67,7 +68,9 @@ class Client:
 
     def _client(self) -> httpx.AsyncClient:
         if self._http is None:
-            self._http = httpx.AsyncClient(timeout=httpx.Timeout(45.0, connect=15.0), follow_redirects=True)
+            self._http = httpx.AsyncClient(
+                timeout=httpx.Timeout(45.0, connect=15.0), follow_redirects=True, transport=self._transport
+            )
         return self._http
 
     async def _request(self, method: str, url: str, **kw: Any) -> httpx.Response:
@@ -107,36 +110,40 @@ class Client:
         assert self._config is not None
         return self._config
 
+    async def _send(self, method: str, path: str, body: Any, force_config: bool) -> httpx.Response:
+        cfg = await self.config(force=force_config)
+        headers = {
+            "User-Agent": USER_AGENT,
+            "Accept": "*/*",
+            "Content-Type": "application/json",
+            "X-Api-Key": cfg["apiKey"],
+            "Origin": "https://www.bmw.be",
+            "Referer": "https://www.bmw.be/",
+        }
+        url = cfg["baseUrl"].rstrip("/") + path.format(locale=cfg["locale"], instance=cfg["instanceName"])
+        try:
+            return await self._request(method, url, headers=headers, json=body)
+        except httpx.HTTPError as e:
+            raise ApiError(f"network error for {url}: {e}") from None
+
     async def _call(self, method: str, path: str, body: Any = None, ttl: float = SEARCH_TTL_S) -> Any:
         key = f"{method} {path} {json.dumps(body, sort_keys=True) if body is not None else ''}"
         hit = self._cached(key, ttl)
         if hit is not None:
             return hit
-        for attempt in (1, 2):
-            cfg = await self.config(force=attempt == 2)
-            headers = {
-                "User-Agent": USER_AGENT,
-                "Accept": "*/*",
-                "Content-Type": "application/json",
-                "X-Api-Key": cfg["apiKey"],
-                "Origin": "https://www.bmw.be",
-                "Referer": "https://www.bmw.be/",
-            }
-            url = cfg["baseUrl"].rstrip("/") + path.format(locale=cfg["locale"], instance=cfg["instanceName"])
-            try:
-                resp = await self._request(method, url, headers=headers, json=body)
-            except httpx.HTTPError as e:
-                raise ApiError(f"network error for {url}: {e}") from None
-            if resp.status_code in (401, 403) and attempt == 1:
-                continue  # key rotated: re-read the page config and retry once
-            if resp.status_code not in (200, 201):
-                raise ApiError(f"HTTP {resp.status_code} from data service: {resp.text[:200]}")
-            if len(resp.content) > MAX_BYTES:
-                raise ApiError("data-service response too large")
-            data = resp.json()
-            self._cache[key] = (time.monotonic(), data)
-            return data
-        raise ApiError("data service rejected the API key, also after refreshing it")
+        resp = await self._send(method, path, body, force_config=False)
+        if resp.status_code in (401, 403):
+            # key rotated: re-read the page config and retry once
+            resp = await self._send(method, path, body, force_config=True)
+            if resp.status_code in (401, 403):
+                raise ApiError("data service rejected the API key, also after refreshing it")
+        if resp.status_code not in (200, 201):
+            raise ApiError(f"HTTP {resp.status_code} from data service: {resp.text[:200]}")
+        if len(resp.content) > MAX_BYTES:
+            raise ApiError("data-service response too large")
+        data = resp.json()
+        self._cache[key] = (time.monotonic(), data)
+        return data
 
     async def search_page(self, context: dict[str, Any], start: int) -> dict[str, Any]:
         path = f"/vehiclesearch/search/{{locale}}/{{instance}}?maxResults={PAGE_SIZE}&startIndex={int(start)}"
