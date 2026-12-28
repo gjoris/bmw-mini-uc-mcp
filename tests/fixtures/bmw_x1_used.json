@@ -1,0 +1,2024 @@
+{
+ "country": "BE",
+ "documentId": "5751097-43419550",
+ "vssId": "01a182a3-1619-71ea-8cc2-b4bbd8ba2ffd",
+ "orderingUuid": "d754e190-fb18-5e08-bcb1-f3723febf6f2",
+ "internal": {
+  "documentId": "5751097-43419550",
+  "updatedAt": "2026-12-24T20:05:38",
+  "vssConfigId": "11AB:FKCSW,P0475,S01AG,S01CB,S01DF,S01DZ,S0205,S0230,S023E,S0249,S0255,S02PA,S02VB,S02VG,S0302,S0313,S0316,S0322,S03AA,S03AG,S0420,S0423,S0430,S0431,S0459,S0473,S0488,S0493,S0494,S04FS,S04NE,S0508,S0534,S0544,S0548,S05A2,S05AV,S05DA,S05DP,S0610,S0654,S06AC,S06AE,S06AK,S06UP,S07CG,S07LC,S0854,S0877,S0881,S08AP,S08KA,S08R9,S08S3,S08TF,S0ZB2,S0ZB4,S0ZKS,S0ZT2,S0ZT4",
+  "validations": {
+   "hasAllUcpPrices": true,
+   "hasMetaEquipments": false,
+   "hasNoiseEmissions": true,
+   "hasEmissionDataBasedOnDegreeOfElectrification": true,
+   "hasEmissionDataBasedOnDegreeOfElectrificationNonBinding": true,
+   "hasAllOptionsTranslated": true
+  }
+ },
+ "offering": {
+  "salesDestinations": [
+   {
+    "name": "ONLINE",
+    "onlineStatus": true,
+    "active": true,
+    "marketingText": "ONLINE"
+   }
+  ],
+  "salesDestinationWasExplicitlySet": true,
+  "salesDestinationLastUpdated": "2026-12-10T16:37:16",
+  "offerPrices": {
+   "10028": {
+    "offerCharges": [
+     {
+      "type": "VAT",
+      "amount": 4616
+     }
+    ],
+    "offerGrossPrice": 26595,
+    "offerGrossVehiclePrice": 26595,
+    "offerNetPrice": 21979,
+    "offerNetVehiclePrice": 21979,
+    "sfOfferIDs": [
+     "BE_OFF_01mamthdss4r8s4c8x1sa85rw5"
+    ],
+    "limitExceeded": false,
+    "offerPriceUpdatedAt": "2026-12-24T20:05:38",
+    "offerPriceCreatedAt": "2026-12-10T16:36:58",
+    "tokenUpdatedAt": "2026-12-24T20:05:38"
+   },
+   "22746": {
+    "offerCharges": [
+     {
+      "type": "VAT",
+      "amount": 4616
+     }
+    ],
+    "offerGrossPrice": 26595,
+    "offerGrossVehiclePrice": 26595,
+    "offerNetPrice": 21979,
+    "offerNetVehiclePrice": 21979,
+    "sfOfferIDs": [
+     "BE_OFF_01mamthdss4r8s4c8x1sa85rw5"
+    ],
+    "limitExceeded": false,
+    "offerPriceUpdatedAt": "2026-12-24T20:05:38",
+    "offerPriceCreatedAt": "2026-12-10T16:36:58",
+    "tokenUpdatedAt": "2026-12-24T20:05:38"
+   },
+   "22752": {
+    "offerCharges": [
+     {
+      "type": "VAT",
+      "amount": 4616
+     }
+    ],
+    "offerGrossPrice": 26595,
+    "offerGrossVehiclePrice": 26595,
+    "offerNetPrice": 21979,
+    "offerNetVehiclePrice": 21979,
+    "sfOfferIDs": [
+     "BE_OFF_01mamthdss4r8s4c8x1sa85rw5"
+    ],
+    "limitExceeded": false,
+    "offerPriceUpdatedAt": "2026-12-24T20:05:38",
+    "offerPriceCreatedAt": "2026-12-10T16:36:58",
+    "tokenUpdatedAt": "2026-12-24T20:05:38"
+   },
+   "32327": {
+    "offerCharges": [
+     {
+      "type": "VAT",
+      "amount": 4616
+     }
+    ],
+    "offerGrossPrice": 26595,
+    "offerGrossVehiclePrice": 26595,
+    "offerNetPrice": 21979,
+    "offerNetVehiclePrice": 21979,
+    "sfOfferIDs": [
+     "BE_OFF_01mamthdss4r8s4c8x1sa85rw5"
+    ],
+    "limitExceeded": false,
+    "offerPriceUpdatedAt": "2026-12-24T20:05:38",
+    "offerPriceCreatedAt": "2026-12-10T16:36:58",
+    "tokenUpdatedAt": "2026-12-24T20:05:38"
+   },
+   "49158": {
+    "offerCharges": [
+     {
+      "type": "VAT",
+      "amount": 4616
+     }
+    ],
+    "offerGrossPrice": 26595,
+    "offerGrossVehiclePrice": 26595,
+    "offerNetPrice": 21979,
+    "offerNetVehiclePrice": 21979,
+    "sfOfferIDs": [
+     "BE_OFF_01mamthdss4r8s4c8x1sa85rw5"
+    ],
+    "limitExceeded": false,
+    "offerPriceUpdatedAt": "2026-12-24T20:05:38",
+    "offerPriceCreatedAt": "2026-12-10T16:36:58",
+    "tokenUpdatedAt": "2026-12-24T20:05:38"
+   },
+   "53208": {
+    "offerCharges": [
+     {
+      "type": "VAT",
+      "amount": 4616
+     }
+    ],
+    "offerGrossPrice": 26595,
+    "offerGrossVehiclePrice": 26595,
+    "offerNetPrice": 21979,
+    "offerNetVehiclePrice": 21979,
+    "sfOfferIDs": [
+     "BE_OFF_01mamthdss4r8s4c8x1sa85rw5"
+    ],
+    "limitExceeded": false,
+    "offerPriceUpdatedAt": "2026-12-24T20:05:38",
+    "offerPriceCreatedAt": "2026-12-10T16:36:58",
+    "tokenUpdatedAt": "2026-12-24T20:05:38"
+   },
+   "54960": {
+    "offerCharges": [
+     {
+      "type": "VAT",
+      "amount": 4616
+     }
+    ],
+    "offerGrossPrice": 26595,
+    "offerGrossVehiclePrice": 26595,
+    "offerNetPrice": 21979,
+    "offerNetVehiclePrice": 21979,
+    "sfOfferIDs": [
+     "BE_OFF_01mamthdss4r8s4c8x1sa85rw5"
+    ],
+    "limitExceeded": false,
+    "offerPriceUpdatedAt": "2026-12-24T20:05:38",
+    "offerPriceCreatedAt": "2026-12-10T16:36:58",
+    "tokenUpdatedAt": "2026-12-24T20:05:38"
+   },
+   "05679": {
+    "offerCharges": [
+     {
+      "type": "VAT",
+      "amount": 4616
+     }
+    ],
+    "offerGrossPrice": 26595,
+    "offerGrossVehiclePrice": 26595,
+    "offerNetPrice": 21979,
+    "offerNetVehiclePrice": 21979,
+    "sfOfferIDs": [
+     "BE_OFF_01mamthdss4r8s4c8x1sa85rw5"
+    ],
+    "limitExceeded": false,
+    "offerPriceUpdatedAt": "2026-12-24T20:05:38",
+    "offerPriceCreatedAt": "2026-12-10T16:36:58",
+    "tokenUpdatedAt": "2026-12-24T20:05:38"
+   }
+  },
+  "fodInformation": {
+   "bookedInformation": [
+    {
+     "masterOffercode": "BaseBIP_CDServicesOffer",
+     "storeOffer": {
+      "offerCode": "BE_BM_00_SA6AK_CDwAppsOffer000"
+     }
+    }
+   ]
+  }
+ },
+ "ordering": {
+  "distributionData": {
+   "expectedDeliveryDate": "2022-01-07",
+   "kovpIndicator": "2"
+  },
+  "orderData": {
+   "ivsProcessingType": "CU",
+   "ivsReserved": false,
+   "orderEntryDate": "2021-08-04",
+   "orderType": "1",
+   "requestedProductionWeek": "2021-10-08",
+   "stockType": "OTHER",
+   "wholesalerSearchCodes": {},
+   "usageState": "USED",
+   "usageStateOnline": "USED",
+   "subProductionWeek": "2021-11-05",
+   "isDirectSales": false,
+   "pitTransferable": false,
+   "isSpotlight": false,
+   "isAdditionalVehicleOffering": false,
+   "orderingCountry": "BE"
+  },
+  "productionData": {
+   "ckdFlag": false,
+   "confirmedDeliveryDateFrom": "2022-01-01",
+   "confirmedDeliveryDateTo": "2022-01-09",
+   "confirmedDeliveryDateInitialFrom": "2021-11-08",
+   "confirmedDeliveryDateInitialTo": "2021-11-14",
+   "confirmedProductionWeek": "2021-12-10",
+   "endOfProduction": "2021-12-14",
+   "orderNumber": "5751097",
+   "orderStatus": 298,
+   "plannedEndOfProduction": "2021-12-14",
+   "productionDataError": "NO_ERROR",
+   "productionDate": "2021-12-14",
+   "productionProcess": "N",
+   "productType": "CAR",
+   "vin7": "5U78152",
+   "connectStatus": "1",
+   "productionPriority": 4,
+   "wholesalerOrderId": 43419550
+  },
+  "retailData": {
+   "buNo": "10028",
+   "dealerClass": "EH",
+   "dealerGroupId": "05679",
+   "distributionPartnerId": "10028",
+   "initialRegistrationDate": "2022-01-11",
+   "localDealerNumber": "015616",
+   "locationOutletName": "G & A Motors",
+   "locationOutletId": "00007314",
+   "locationOutletAddress": {
+    "postalCode": "2300",
+    "town": "Turnhout",
+    "countryCode": "BE",
+    "street": "Raadsherenstraat 1"
+   },
+   "gwmRetailPhysicalLocation": "00007314",
+   "officialRegistrationDocDate": "2022-01-11",
+   "locationBuno": "10028"
+  },
+  "availability": {
+   "outlets": [
+    {
+     "buNo": "10028"
+    }
+   ],
+   "defaultOutlet": {
+    "buNo": "10028"
+   }
+  }
+ },
+ "price": {
+  "listPriceCurrency": "EUR",
+  "equipmentsTotalPrice": 7095.03,
+  "equipmentsTotalGrossPrice": 8584.99,
+  "equipmentsTotalListPriceNet": 7095.03,
+  "equipmentsTotalListPriceGross": 8584.99,
+  "netListPrice": 40400.82,
+  "grossListPrice": 48884.99,
+  "netModelPrice": 33305.79,
+  "grossModelPrice": 40300.01,
+  "modelSalesPriceNet": 33305.79,
+  "modelSalesPriceGross": 40300.01,
+  "netSalesPrice": 40400.82,
+  "grossSalesPrice": 48884.99,
+  "taxes": {
+   "totalTaxes": 8484.1722,
+   "taxes": [
+    {
+     "key": "VAT",
+     "category": "PRODUCT",
+     "amount": 8484.1722,
+     "percentage": 0.21
+    }
+   ]
+  },
+  "priceUpdatedAt": "2026-12-10T16:36:58",
+  "priceRequestSpecification": {
+   "effectDate": "2021-12-14",
+   "taxDate": "2021-12-14",
+   "productionDate": "2021-12-14",
+   "pricingStrategy": "PRODUCTION_DATE",
+   "taxDateStrategy": "PRODUCTION_DATE"
+  },
+  "vehicleNetListPrice": 40400.82,
+  "vehicleGrossListPrice": 48884.99,
+  "vehicleNetPrice": 40400.82,
+  "vehicleGrossPrice": 48884.99,
+  "ucpPriceRawData": {
+   "priceTrees": {
+    "default-fsm-2": {}
+   }
+  },
+  "hasPriceModifications": false,
+  "hasBonusAndDiscounts": false
+ },
+ "salesProcess": {
+  "type": "AVAILABLE"
+ },
+ "vehicleLifeCycle": {
+  "mileage": {
+   "km": 26432,
+   "mi": 16424
+  },
+  "numberOfPreviousOwners": 1,
+  "stockNumber": "9783",
+  "vatType": "Y",
+  "warrantyInfo": {
+   "type": "BPS",
+   "duration": "24"
+  },
+  "usedCarProgram": "BMW Premium Selection",
+  "additionalLegalDocument": "CAR_PASS",
+  "additionalLegalDocumentUrl": "https://public.car-pass.be/vhr/dde49c6e-9323-496a-b17b-a4b79a20110d",
+  "freeText": "19¨Lichtmetalen velgen\\r\\n01AG Grotere brandstoftank\\r\\n01CB CO2 omvang\\r\\n01DF Emissienorm EU6 rde II\\r\\n01DZ Extra modificaties rde\\r\\n0205 Automatische transmissie\\r\\n0230 EU-specifieke extra werkzaamheden\\r\\n0249 Multifunctie v stuurwiel\\r\\n0255 Sportstuurwiel leder\\r\\n02PA Wielbout met slot\\r\\n02VB Bandenspanningsweergave\\r\\n02VG Performance control\\r\\n0302 Alarmsysteem\\r\\n0313 Buitenspiegel elek.  inklapbaar\\r\\n0316 Achterklepbediening automatisch\\r\\n0322 Comforttoegang\\r\\n03AA Dakreling zwart\\r\\n03AG Achteruitrijcamera\\r\\n0420 Verduisterde ruiten achter\\r\\n0423 Vloermat velours\\r\\n0430 Binnen-/buitenspiegel, aut. dimmend\\r\\n0431 Binnenspiegel, automatisch dimmend\\r\\n0459 Stoelverstelling elektrisch met memory\\r\\n0473 Armsteun voor\\r\\n0488 Lendensteun bestuurder en passagier\\r\\n0493 Opbergpakket\\r\\n0494 Stoelverwarming bestuurder/passagier\\r\\n04FS oxid-silber mat accent zwart hooggl.\\r\\n04NE Blow-By verwarmer\\r\\n0508 Park Distance Control  PDC \\r\\n0534 Automatische airco\\r\\n0544 Snelheidsregeling met remwerking\\r\\n0548 Kilometersnelheidsmeter\\r\\n05A2 LED-koplamp\\r\\n05AV Active Guard\\r\\n05DA Uitschakeling airbag passagierszijde\\r\\n05DP Parkeerassistent\\r\\n0610 Head-Up Display\\r\\n0654 DAB-Tuner  voorbereid voor DAB+ \\r\\n06AC Intelligente noodoproep\\r\\n06AE Teleservices\\r\\n06AK Connected Drive Services\\r\\n06UP Navigation Plus\\r\\n07LC Modell Advantage\\r\\n08KA Olieverversingsinterval 24 mnd/30.000 km\\r\\n08S3 Autom. vergrendeling bij wegrijden\\r\\n08TF Actieve voetgangersbescherming\\r\\nE070 Accu 70 ah",
+  "taxDeductible": true
+ },
+ "vehicleSpecification": {
+  "modelAndOption": {
+   "additionalModelProperties": {},
+   "agBodyStyle": "GF",
+   "baseFuelType": "GASOLINE",
+   "brand": "BMW",
+   "bodyType": "SPORT_ACTIVITY_VEHICLE",
+   "rawBodyType": "GF",
+   "bodyTypeDescription": {
+    "nl_BE": "SAV"
+   },
+   "color": {
+    "hexColorCode": "#242424",
+    "clusterFine": "BLACK_GRAPHITE",
+    "clusterRough": "BLACK"
+   },
+   "colors": [
+    {
+     "clusterFine": "BLACK_GRAPHITE",
+     "clusterRough": "BLACK"
+    }
+   ],
+   "configuratorSeries": "X",
+   "driveType": "ALL_WHEEL",
+   "equipments": {
+    "S05A2": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "LICHT",
+     "name": {
+      "de_BE": "LED headlights",
+      "default_BE": "LED headlights",
+      "nl_BE": "LED headlights",
+      "fr_BE": "LED headlights"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Elektrische Ausstattungen"
+      ],
+      "default_BE": [
+       "Elektrische uitrusting"
+      ],
+      "nl_BE": [
+       "Elektrische uitrusting"
+      ],
+      "fr_BE": [
+       "Equipements électriques"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S01DZ": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Interne code",
+      "default_BE": "Interne code",
+      "nl_BE": "Interne code",
+      "fr_BE": "Code interne"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "not needed"
+      ],
+      "default_BE": [
+       "Other"
+      ],
+      "nl_BE": [
+       "Other"
+      ],
+      "fr_BE": [
+       "not needed"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0ZB4": {
+     "aggregatedStandardOption": false,
+     "definedByVg": true,
+     "displayType": "IN_MARKET_VISIBLE",
+     "name": {
+      "de_BE": "Comfort Pack",
+      "default_BE": "Comfort Pack",
+      "nl_BE": "Comfort Pack",
+      "fr_BE": "Comfort Pack"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Pakete & Editionen"
+      ],
+      "default_BE": [
+       "Pakketten & uitvoeringen"
+      ],
+      "nl_BE": [
+       "Pakketten & uitvoeringen"
+      ],
+      "fr_BE": [
+       "Packs & éditions"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0508": {
+     "aggregatedStandardOption": false,
+     "categorizedOptionGroups": {
+      "default_BE": [
+       {
+        "optionGroups": [
+         "Park Assist"
+        ],
+        "category": "favorites"
+       }
+      ],
+      "nl_BE": [
+       {
+        "optionGroups": [
+         "Park Assist"
+        ],
+        "category": "favorites"
+       }
+      ]
+     },
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "PDC",
+     "name": {
+      "de_BE": "Park Distance Control (PDC) vorn und hinten",
+      "default_BE": "Park Distance Control (PDC) voor-en achteraan",
+      "nl_BE": "Park Distance Control (PDC) voor-en achteraan",
+      "fr_BE": "Park Distance Control (PDC) avant et arrière"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "3",
+     "standard": false,
+     "translatedOptionGroups": {
+      "default_BE": [
+       "Park Assist"
+      ],
+      "nl_BE": [
+       "Park Assist"
+      ]
+     },
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Elektrische Ausstattungen"
+      ],
+      "default_BE": [
+       "Elektrische uitrusting"
+      ],
+      "nl_BE": [
+       "Elektrische uitrusting"
+      ],
+      "fr_BE": [
+       "Equipements électriques"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S05DP": {
+     "aggregatedStandardOption": false,
+     "categorizedOptionGroups": {
+      "default_BE": [
+       {
+        "optionGroups": [
+         "Park Assist"
+        ],
+        "category": "favorites"
+       }
+      ],
+      "nl_BE": [
+       {
+        "optionGroups": [
+         "Park Assist"
+        ],
+        "category": "favorites"
+       }
+      ]
+     },
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Park Assist",
+      "default_BE": "Park Assist",
+      "nl_BE": "Park Assist",
+      "fr_BE": "Park Assist"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedOptionGroups": {
+      "default_BE": [
+       "Park Assist"
+      ],
+      "nl_BE": [
+       "Park Assist"
+      ]
+     },
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Elektrische Ausstattungen"
+      ],
+      "default_BE": [
+       "Elektrische uitrusting"
+      ],
+      "nl_BE": [
+       "Elektrische uitrusting"
+      ],
+      "fr_BE": [
+       "Equipements électriques"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "P0475": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "M",
+     "familyCode": "MET",
+     "isSowuPaint": false,
+     "name": {
+      "de_BE": "Saphirschwarz",
+      "default_BE": "Saphirschwarz",
+      "nl_BE": "Saphirschwarz",
+      "fr_BE": "Saphirschwarz"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "OTHER",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Metallic"
+      ],
+      "default_BE": [
+       "Metallic"
+      ],
+      "nl_BE": [
+       "Metallic"
+      ],
+      "fr_BE": [
+       "Métallisé"
+      ]
+     },
+     "type": "COLOR",
+     "ucpType": "paint"
+    },
+    "S0313": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Elektrisch anklappbare Aussenspiegel",
+      "default_BE": "Buitenspiegels elektrisch inklapbaar",
+      "nl_BE": "Buitenspiegels elektrisch inklapbaar",
+      "fr_BE": "Rétroviseurs extérieurs rabattables électriquement"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Aussenausstattungen"
+      ],
+      "default_BE": [
+       "Buitenuitrusting"
+      ],
+      "nl_BE": [
+       "Buitenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements extérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0610": {
+     "aggregatedStandardOption": false,
+     "categorizedOptionGroups": {
+      "default_BE": [
+       {
+        "optionGroups": [
+         "Head-up Display"
+        ],
+        "category": "favorites"
+       }
+      ],
+      "nl_BE": [
+       {
+        "optionGroups": [
+         "Head-up Display"
+        ],
+        "category": "favorites"
+       }
+      ]
+     },
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Head-Up Display",
+      "default_BE": "Head-Up Display",
+      "nl_BE": "Head-Up Display",
+      "fr_BE": "Head-Up Display"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedOptionGroups": {
+      "default_BE": [
+       "Head-up Display"
+      ],
+      "nl_BE": [
+       "Head-up Display"
+      ]
+     },
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Bordtelekommunikation"
+      ],
+      "default_BE": [
+       "Boordtelecommunicatie"
+      ],
+      "nl_BE": [
+       "Boordtelecommunicatie"
+      ],
+      "fr_BE": [
+       "Télécommunication embarquée"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0534": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "KLIMA",
+     "name": {
+      "de_BE": "Klimaautomatik",
+      "default_BE": "Elektronische gestuurde airconditioning met bijkomende functies",
+      "nl_BE": "Elektronische gestuurde airconditioning met bijkomende functies",
+      "fr_BE": "Climatiseur à réglage électronique avec fonctions supplémentaires"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "2",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Elektrische Ausstattungen"
+      ],
+      "default_BE": [
+       "Elektrische uitrusting"
+      ],
+      "nl_BE": [
+       "Elektrische uitrusting"
+      ],
+      "fr_BE": [
+       "Equipements électriques"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S01AG": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Groesserer Kraftstofftank",
+      "default_BE": "Grotere brandstoftank",
+      "nl_BE": "Grotere brandstoftank",
+      "fr_BE": "Réservoir de carburant plus grand"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "J",
+     "packageFlag": "0",
+     "standard": true,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Aussenausstattungen"
+      ],
+      "default_BE": [
+       "Buitenuitrusting"
+      ],
+      "nl_BE": [
+       "Buitenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements extérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S06AC": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Intelligenter Notruf",
+      "default_BE": "Intelligent Emergency Call - eCall",
+      "nl_BE": "Intelligent Emergency Call - eCall",
+      "fr_BE": "Intelligent Emergency Call - eCall"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "H",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Bordtelekommunikation"
+      ],
+      "default_BE": [
+       "Boordtelecommunicatie"
+      ],
+      "nl_BE": [
+       "Boordtelecommunicatie"
+      ],
+      "fr_BE": [
+       "Télécommunication embarquée"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0459": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "SIZV",
+     "name": {
+      "de_BE": "Elektrische Einstellung der Vordersitze mit Memory-Funktion (Fahrersitz)",
+      "default_BE": "Elektrische regeling voorzetels met geheugenfunctie voor bestuurderszetel",
+      "nl_BE": "Elektrische regeling voorzetels met geheugenfunctie voor bestuurderszetel",
+      "fr_BE": "Réglage électrique des sièges avant, avec fonction-mémoire pour siège conducteur"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Innenausstattungen"
+      ],
+      "default_BE": [
+       "Binnenuitrusting"
+      ],
+      "nl_BE": [
+       "Binnenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements intérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0316": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Automatische Heckklappenbetätigung",
+      "default_BE": "Automatische bediening van de achterklep",
+      "nl_BE": "Automatische bediening van de achterklep",
+      "fr_BE": "Ouverture/Fermeture automatique du coffre"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "2",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Aussenausstattungen",
+       "Elektrische Ausstattungen"
+      ],
+      "default_BE": [
+       "Buitenuitrusting",
+       "Elektrische uitrusting"
+      ],
+      "nl_BE": [
+       "Buitenuitrusting",
+       "Elektrische uitrusting"
+      ],
+      "fr_BE": [
+       "Equipements extérieurs",
+       "Equipements électriques"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0877": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Entfall Ueberkreuzbedienung",
+      "default_BE": "Weglaat voor DWA via slot",
+      "nl_BE": "Weglaat voor DWA via slot",
+      "fr_BE": "Sans DWA par serrure"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "not needed"
+      ],
+      "default_BE": [
+       "Other"
+      ],
+      "nl_BE": [
+       "Other"
+      ],
+      "fr_BE": [
+       "not needed"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S03AG": {
+     "aggregatedStandardOption": false,
+     "categorizedOptionGroups": {
+      "default_BE": [
+       {
+        "optionGroups": [
+         "Park Assist"
+        ],
+        "category": "favorites"
+       }
+      ],
+      "nl_BE": [
+       {
+        "optionGroups": [
+         "Park Assist"
+        ],
+        "category": "favorites"
+       }
+      ]
+     },
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Rueckfahrkamera",
+      "default_BE": "Achteruitrijcamera",
+      "nl_BE": "Achteruitrijcamera",
+      "fr_BE": "Caméra de recul"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedOptionGroups": {
+      "default_BE": [
+       "Park Assist"
+      ],
+      "nl_BE": [
+       "Park Assist"
+      ]
+     },
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Aussenausstattungen"
+      ],
+      "default_BE": [
+       "Buitenuitrusting"
+      ],
+      "nl_BE": [
+       "Buitenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements extérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S06AE": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "TeleServices",
+      "default_BE": "BMW Teleservices",
+      "nl_BE": "BMW Teleservices",
+      "fr_BE": "BMW Teleservices"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "H",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Bordtelekommunikation"
+      ],
+      "default_BE": [
+       "Boordtelecommunicatie"
+      ],
+      "nl_BE": [
+       "Boordtelecommunicatie"
+      ],
+      "fr_BE": [
+       "Télécommunication embarquée"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0493": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Ablagenpaket",
+      "default_BE": "Opbergpakket",
+      "nl_BE": "Opbergpakket",
+      "fr_BE": "Pack rangement"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "J",
+     "packageFlag": "0",
+     "standard": true,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Innenausstattungen"
+      ],
+      "default_BE": [
+       "Binnenuitrusting"
+      ],
+      "nl_BE": [
+       "Binnenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements intérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0494": {
+     "aggregatedStandardOption": false,
+     "categorizedOptionGroups": {
+      "default_BE": [
+       {
+        "optionGroups": [
+         "Zetelverwarming"
+        ],
+        "category": "favorites"
+       }
+      ],
+      "nl_BE": [
+       {
+        "optionGroups": [
+         "Zetelverwarming"
+        ],
+        "category": "favorites"
+       }
+      ]
+     },
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Sitzheizung vorne",
+      "default_BE": "Verwarmde zetels vooraan",
+      "nl_BE": "Verwarmde zetels vooraan",
+      "fr_BE": "Sièges chauffants à l'avant"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedOptionGroups": {
+      "default_BE": [
+       "Zetelverwarming"
+      ],
+      "nl_BE": [
+       "Zetelverwarming"
+      ]
+     },
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Innenausstattungen"
+      ],
+      "default_BE": [
+       "Binnenuitrusting"
+      ],
+      "nl_BE": [
+       "Binnenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements intérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0430": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Spiegel Pack",
+      "default_BE": "Spiegelpakket",
+      "nl_BE": "Spiegelpakket",
+      "fr_BE": "Pack rétroviseurs"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Innenausstattungen"
+      ],
+      "default_BE": [
+       "Binnenuitrusting"
+      ],
+      "nl_BE": [
+       "Binnenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements intérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S06UP": {
+     "aggregatedStandardOption": false,
+     "categorizedOptionGroups": {
+      "default_BE": [
+       {
+        "optionGroups": [
+         "Navigation system"
+        ],
+        "category": "favorites"
+       }
+      ],
+      "nl_BE": [
+       {
+        "optionGroups": [
+         "Navigation system"
+        ],
+        "category": "favorites"
+       }
+      ]
+     },
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "NAVI",
+     "name": {
+      "de_BE": "Navigation Plus",
+      "default_BE": "Navigatiesysteem Plus",
+      "nl_BE": "Navigatiesysteem Plus",
+      "fr_BE": "Système de navigation Plus"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedOptionGroups": {
+      "default_BE": [
+       "Navigation system"
+      ],
+      "nl_BE": [
+       "Navigation system"
+      ]
+     },
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Bordtelekommunikation"
+      ],
+      "default_BE": [
+       "Boordtelecommunicatie"
+      ],
+      "nl_BE": [
+       "Boordtelecommunicatie"
+      ],
+      "fr_BE": [
+       "Télécommunication embarquée"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0255": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "LENKR",
+     "name": {
+      "de_BE": "Sport-Lenkrad",
+      "default_BE": "Sportstuur",
+      "nl_BE": "Sportstuur",
+      "fr_BE": "Volant sport"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Innenausstattungen"
+      ],
+      "default_BE": [
+       "Binnenuitrusting"
+      ],
+      "nl_BE": [
+       "Binnenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements intérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0431": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Innenspiegel automatisch abblendend",
+      "default_BE": "Automatisch dimmende binnenspiegel",
+      "nl_BE": "Automatisch dimmende binnenspiegel",
+      "fr_BE": "Rétroviseur intérieur anti-éblouissement automatique"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Innenausstattungen"
+      ],
+      "default_BE": [
+       "Binnenuitrusting"
+      ],
+      "nl_BE": [
+       "Binnenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements intérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S03AA": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "DAREL",
+     "name": {
+      "de_BE": "Dachreling schwarz",
+      "default_BE": "Dakrails zwart",
+      "nl_BE": "Dakrails zwart",
+      "fr_BE": "Rails de toit noirs"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Aussenausstattungen"
+      ],
+      "default_BE": [
+       "Buitenuitrusting"
+      ],
+      "nl_BE": [
+       "Buitenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements extérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S04NE": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Blow by-Heizer",
+      "default_BE": "Interne code",
+      "nl_BE": "Interne code",
+      "fr_BE": "Code interne"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "H",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "not needed"
+      ],
+      "default_BE": [
+       "Other"
+      ],
+      "nl_BE": [
+       "Other"
+      ],
+      "fr_BE": [
+       "not needed"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S02VG": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Performance Control",
+      "default_BE": "Performance Control",
+      "nl_BE": "Performance Control",
+      "fr_BE": "Performance Control"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "J",
+     "packageFlag": "0",
+     "standard": true,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Getriebe"
+      ],
+      "default_BE": [
+       "Transmissie, ophanging en sturing"
+      ],
+      "nl_BE": [
+       "Transmissie, ophanging en sturing"
+      ],
+      "fr_BE": [
+       "Transmission, suspension et direction"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S02PA": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Radschraubensicherung",
+      "default_BE": "Antidiefstalbouten",
+      "nl_BE": "Antidiefstalbouten",
+      "fr_BE": "Boulons antivol"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "H",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Alu Räder"
+      ],
+      "default_BE": [
+       "Banden en velgen"
+      ],
+      "nl_BE": [
+       "Banden en velgen"
+      ],
+      "fr_BE": [
+       "Jantes"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S023E": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "FELGE",
+     "name": {
+      "de_BE": "Leichtmetallräder styling 560 17\"",
+      "default_BE": "Alu velgen styling 560 17\"",
+      "nl_BE": "Alu velgen styling 560 17\"",
+      "fr_BE": "Jantes alu styling 560 17\""
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "J",
+     "packageFlag": "0",
+     "standard": true,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Alu Räder"
+      ],
+      "default_BE": [
+       "Banden en velgen"
+      ],
+      "nl_BE": [
+       "Banden en velgen"
+      ],
+      "fr_BE": [
+       "Jantes"
+      ]
+     },
+     "type": "RIM",
+     "ucpType": "rim"
+    },
+    "S0544": {
+     "aggregatedStandardOption": false,
+     "categorizedOptionGroups": {
+      "default_BE": [
+       {
+        "optionGroups": [
+         "Speed controller"
+        ],
+        "category": "favorites"
+       }
+      ],
+      "nl_BE": [
+       {
+        "optionGroups": [
+         "Speed controller"
+        ],
+        "category": "favorites"
+       }
+      ]
+     },
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "TEMPO",
+     "name": {
+      "de_BE": "Cruise Control",
+      "default_BE": "Cruise Control",
+      "nl_BE": "Cruise Control",
+      "fr_BE": "Cruise Control"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "2",
+     "standard": false,
+     "translatedOptionGroups": {
+      "default_BE": [
+       "Speed controller"
+      ],
+      "nl_BE": [
+       "Speed controller"
+      ]
+     },
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Elektrische Ausstattungen"
+      ],
+      "default_BE": [
+       "Elektrische uitrusting"
+      ],
+      "nl_BE": [
+       "Elektrische uitrusting"
+      ],
+      "fr_BE": [
+       "Equipements électriques"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0302": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "FERN",
+     "name": {
+      "de_BE": "Alarmanlage",
+      "default_BE": "Alarmsysteem",
+      "nl_BE": "Alarmsysteem",
+      "fr_BE": "Système d'alarme"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Elektrische Ausstattungen"
+      ],
+      "default_BE": [
+       "Elektrische uitrusting"
+      ],
+      "nl_BE": [
+       "Elektrische uitrusting"
+      ],
+      "fr_BE": [
+       "Equipements électriques"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0205": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "GETRI",
+     "name": {
+      "de_BE": "Automatic Getriebe Steptronic",
+      "default_BE": "Automatische versnellingsbak Steptronic",
+      "nl_BE": "Automatische versnellingsbak Steptronic",
+      "fr_BE": "Boîte de vitesses automatique Steptronic"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "J",
+     "packageFlag": "0",
+     "standard": true,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Getriebe"
+      ],
+      "default_BE": [
+       "Transmissie, ophanging en sturing"
+      ],
+      "nl_BE": [
+       "Transmissie, ophanging en sturing"
+      ],
+      "fr_BE": [
+       "Transmission, suspension et direction"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "transmission"
+    },
+    "S0548": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Kilometertacho",
+      "default_BE": "Kilometertacho",
+      "nl_BE": "Kilometertacho",
+      "fr_BE": "Tachomètre kilomètrique"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "J",
+     "packageFlag": "0",
+     "standard": true,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "not needed"
+      ],
+      "default_BE": [
+       "Other"
+      ],
+      "nl_BE": [
+       "Other"
+      ],
+      "fr_BE": [
+       "not needed"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0ZT4": {
+     "aggregatedStandardOption": false,
+     "definedByVg": true,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "name": {
+      "de_BE": "Kunde Vorteil Pack",
+      "default_BE": "Klantvoordeel Pack",
+      "nl_BE": "Klantvoordeel Pack",
+      "fr_BE": "Avantage client Pack"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "not needed"
+      ],
+      "default_BE": [
+       "Other"
+      ],
+      "nl_BE": [
+       "Other"
+      ],
+      "fr_BE": [
+       "not needed"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S07LC": {
+     "aggregatedStandardOption": false,
+     "children": [
+      "S0508",
+      "S07LC",
+      "S0544",
+      "S0534",
+      "S0316"
+     ],
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "familyCode": "MVAR",
+     "name": {
+      "de_BE": "Modell Advantage",
+      "default_BE": "Model Advantage",
+      "nl_BE": "Model Advantage",
+      "fr_BE": "Modèle Advantage"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "1",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Modelle"
+      ],
+      "default_BE": [
+       "Modellen"
+      ],
+      "nl_BE": [
+       "Modellen"
+      ],
+      "fr_BE": [
+       "Modèles"
+      ]
+     },
+     "type": "PACKAGE",
+     "ucpType": "modelVariant"
+    },
+    "S0420": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Sonnenschutzverglasung",
+      "default_BE": "Zonnewerend glas achteraan",
+      "nl_BE": "Zonnewerend glas achteraan",
+      "fr_BE": "Vitres teintées foncées à l'arrière"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "N",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Aussenausstattungen"
+      ],
+      "default_BE": [
+       "Buitenuitrusting"
+      ],
+      "nl_BE": [
+       "Buitenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements extérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S05DA": {
+     "aggregatedStandardOption": true,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_NOT_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Beifahrerairbag-Deaktivierung",
+      "default_BE": "Desactivatie passagiersairbag",
+      "nl_BE": "Desactivatie passagiersairbag",
+      "fr_BE": "Désactivation airbag passager"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_NOT_VISIBLE",
+     "optionFlag": "H",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Innenausstattungen",
+       "Elektrische Ausstattungen"
+      ],
+      "default_BE": [
+       "Binnenuitrusting",
+       "Elektrische uitrusting"
+      ],
+      "nl_BE": [
+       "Binnenuitrusting",
+       "Elektrische uitrusting"
+      ],
+      "fr_BE": [
+       "Equipements intérieurs",
+       "Equipements électriques"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0322": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Komfortzugang",
+      "default_BE": "Comforttoegang",
+      "nl_BE": "Comforttoegang",
+      "fr_BE": "Accès confort"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Aussenausstattungen"
+      ],
+      "default_BE": [
+       "Buitenuitrusting"
+      ],
+      "nl_BE": [
+       "Buitenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements extérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "S0488": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "B",
+     "name": {
+      "de_BE": "Lordosenstuetze vorne",
+      "default_BE": "Lendensteun vooraan",
+      "nl_BE": "Lendensteun vooraan",
+      "fr_BE": "Soutien lombaire à l'avant"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "Z",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Innenausstattungen"
+      ],
+      "default_BE": [
+       "Binnenuitrusting"
+      ],
+      "nl_BE": [
+       "Binnenuitrusting"
+      ],
+      "fr_BE": [
+       "Equipements intérieurs"
+      ]
+     },
+     "type": "OPTION",
+     "ucpType": "other"
+    },
+    "FKCSW": {
+     "aggregatedStandardOption": false,
+     "definedByVg": false,
+     "displayType": "IN_MARKET_VISIBLE",
+     "equipmentFlag": "K",
+     "familyCode": "KUNST",
+     "name": {
+      "de_BE": "Sensatec Schwarz",
+      "default_BE": "Sensatec Schwarz",
+      "nl_BE": "Sensatec Schwarz",
+      "fr_BE": "Sensatec Schwarz"
+     },
+     "nonDerivedDisplayType": "IN_MARKET_VISIBLE",
+     "optionFlag": "OTHER",
+     "packageFlag": "0",
+     "standard": false,
+     "translatedSalesGroups": {
+      "de_BE": [
+       "Polster"
+      ],
+      "default_BE": [
+       "Bekleding"
+      ],
+      "nl_BE": [
+       "Bekleding"
+      ],
+      "fr_BE": [
+       "Habillage"
+      ]
+     },
+     "type": "UPHOLSTERY",
+     "ucpType": "fabric"
+    }
+   },
+   "equipmentCodesExFactory": "FKCSW,P0475,S01AG,S01CB,S01DF,S01DZ,S0205,S0230,S023E,S0249,S0255,S02PA,S02VB,S02VG,S0302,S0313,S0316,S0322,S03AA,S03AG,S0420,S0423,S0430,S0431,S0459,S0473,S0488,S0493,S0494,S04FS,S04NE,S0508,S0534,S0544,S0548,S05A2,S05AV,S05DA,S05DP,S0610,S0654,S06AC,S06AE,S06AK,S06UP,S07CG,S07LC,S0854,S0877,S0881,S08AP,S08KA,S08R9,S08S3,S08TF,S0ZB2,S0ZB4,S0ZKS,S0ZT2,S0ZT4",
+   "equipmentsFromSpecification": false,
+   "is48Volt": false,
+   "marketingDriveType": "XDRIVE",
+   "model": {
+    "agModelCode": "11AB",
+    "derivative": "X1 20I",
+    "effectDateRange": {
+     "from": "2019-07-01",
+     "to": "2022-06-30"
+    },
+    "modelDescription": {
+     "de_BE": "X1 xDrive20i",
+     "default_BE": "X1 xDrive20i",
+     "nl_BE": "X1 xDrive20i",
+     "fr_BE": "X1 xDrive20i"
+    },
+    "modelName": "X1 xDrive20i",
+    "steering": "LL",
+    "vgModelCode": "11AB"
+   },
+   "modelRange": {
+    "name": "F48",
+    "description": {
+     "de_BE": "X1 (F48)",
+     "default_BE": "X1 (F48)",
+     "nl_BE": "X1 (F48)",
+     "fr_BE": "X1 (F48)"
+    }
+   },
+   "marketingModelRange": "X1_U11",
+   "marketingModelRanges": {},
+   "modelVariant": "S07LC",
+   "numberOfColors": 1,
+   "numberOfGears": 8,
+   "paintType": "METALLIC",
+   "retailSeries": {
+    "name": "X"
+   },
+   "series": {
+    "name": "X"
+   },
+   "transmission": "AUTOMATIC",
+   "transmissionOption": "S0205",
+   "upholsteryColor": {
+    "upholsteryColorCluster": "BLACK"
+   },
+   "upholsteryType": "LEATHERETTE"
+  },
+  "technicalAndEmission": {
+   "technicalData": {
+    "curbWeightDIN": 1580,
+    "curbWeightEU": 1655,
+    "cylinderCapacity": {
+     "cm³": 1998,
+     "l": 1.998
+    },
+    "cylinderCount": 4,
+    "degreeOfElectrification": "NOHY_NO_HYBRID",
+    "degreeOfElectrificationBasedFuelType": "GASOLINE",
+    "doorCount": 5,
+    "maxTotalWeight": {
+     "kg": 2155
+    },
+    "power": {
+     "PS": 178,
+     "HP": 189,
+     "kW": 131
+    },
+    "powerBasedOnDegreeOfElectrification": {
+     "PS": 178,
+     "bHP": 189,
+     "kW": 131
+    },
+    "recommendedFuelType": "RON 95",
+    "seatCount": 5,
+    "tankCapacity": {
+     "cm³": 61000,
+     "l": 61
+    },
+    "timeFrom0To100Kmh": {
+     "s": 7.3
+    },
+    "topSpeed": {
+     "km/h": 223
+    },
+    "torque": {
+     "Nm": 280
+    },
+    "usableFuelQuality": "RON 91 MIN, E25 MAX",
+    "vehicleHeight": {
+     "mm": 1598
+    },
+    "vehicleLength": {
+     "mm": 4447
+    },
+    "vehicleWidth": {
+     "mm": 1821
+    },
+    "wheels": {
+     "frontTireSize": "225/55 R17 97 W ",
+     "rearTireSize": "225/55 R17 97 W ",
+     "frontWheelSize": "7,5Jx17 LM",
+     "rearWheelSize": "7,5Jx17 LM"
+    }
+   },
+   "emissionData": {
+    "ecTypeApprovalNumber": "e1*2007/46*1676*13",
+    "efficiencyClass": "F",
+    "emissionClassification": "Euro 6d-ISC-FCM",
+    "nedcCo2City": {
+     "g/km": 174
+    },
+    "nedcCo2Combined": {
+     "g/km": 144
+    },
+    "nedcCo2Overland": {
+     "g/km": 127
+    },
+    "nedcFuelConsumptionCity": {
+     "mpg-UK": 37.17,
+     "mpg-US": 30.95,
+     "l/100km": 7.6
+    },
+    "nedcFuelConsumptionCombined": {
+     "mpg-UK": 44.84,
+     "mpg-US": 37.33,
+     "l/100km": 6.3
+    },
+    "nedcFuelConsumptionOverland": {
+     "mpg-UK": 51.36,
+     "mpg-US": 42.77,
+     "l/100km": 5.5
+    },
+    "wltpCo2ChargeSustaining": {
+     "g/km": {
+      "combined": 160,
+      "low": 227,
+      "medium": 160,
+      "high": 134,
+      "extraHigh": 158
+     }
+    },
+    "wltpCo2": {
+     "g/km": {
+      "combined": 160,
+      "low": 227,
+      "medium": 160,
+      "high": 134,
+      "extraHigh": 158
+     }
+    },
+    "wltpFuelConsumptionChargeSustaining": {
+     "mpg-UK": {
+      "combined": 40.35,
+      "low": 28.25,
+      "medium": 40.35,
+      "high": 47.88,
+      "extraHigh": 40.94
+     },
+     "mpg-US": {
+      "combined": 33.6,
+      "low": 23.52,
+      "medium": 33.6,
+      "high": 39.87,
+      "extraHigh": 34.09
+     },
+     "l/100km": {
+      "combined": 7,
+      "low": 10,
+      "medium": 7,
+      "high": 5.9,
+      "extraHigh": 6.9
+     }
+    },
+    "wltpFuelConsumptionChargeSustainingNOHY": {
+     "mpg-UK": {
+      "combined": 40.35,
+      "low": 28.25,
+      "medium": 40.35,
+      "high": 47.88,
+      "extraHigh": 40.94
+     },
+     "mpg-US": {
+      "combined": 33.6,
+      "low": 23.52,
+      "medium": 33.6,
+      "high": 39.87,
+      "extraHigh": 34.09
+     },
+     "l/100km": {
+      "combined": 7,
+      "low": 10,
+      "medium": 7,
+      "high": 5.9,
+      "extraHigh": 6.9
+     }
+    },
+    "wltpFuelConsumption": {
+     "mpg-UK": {
+      "combined": 40.35,
+      "low": 28.25,
+      "medium": 40.35,
+      "high": 47.88,
+      "extraHigh": 40.94
+     },
+     "mpg-US": {
+      "combined": 33.6,
+      "low": 23.52,
+      "medium": 33.6,
+      "high": 39.87,
+      "extraHigh": 34.09
+     },
+     "l/100km": {
+      "combined": 7,
+      "low": 10,
+      "medium": 7,
+      "high": 5.9,
+      "extraHigh": 6.9
+     }
+    },
+    "efficiencyClassEnVkv": {},
+    "wltpEnVkvEnergyCosts": {},
+    "wltpEnVkvCo2Costs": {},
+    "noxValue": 17.2,
+    "fuelEfficiencyBasedOnDegreeOfElectrification": 14.3,
+    "particleMass": 0.22
+   },
+   "ncapSafetyData": {}
+  },
+  "externalClassification": {
+   "energyLabel_wltp-non-binding": {
+    "classificationResult": "F",
+    "source": "UCP"
+   }
+  }
+ },
+ "isSowuEdition": false,
+ "hasSowuEquipment": false
+}
