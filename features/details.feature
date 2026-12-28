@@ -9,3 +9,9 @@ Feature: Car details with equipment flags and warranty
     Then flag "camera_360" is "yes" because of "Parking Assistant Pack Plus"
     And flag "heat_pump" is "not listed"
     And the warranty is 24 months of "MINI Used Car Next"
+
+  Scenario: Only a tow-hitch preparation is not a tow hitch
+    Given the stock contains a MINI with only the option "Trekhaakvoorbereiding"
+    When I open car "00000000-0000-0000-0000-000000000099"
+    Then flag "tow_hitch" is "prepared"
+    And the braked towing capacity is 750 kg
