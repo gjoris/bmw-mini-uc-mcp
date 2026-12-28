@@ -10,8 +10,8 @@ Unofficial. Not affiliated with BMW AG or BMW Belux.
 
 | Tool | What it does |
 |------|--------------|
-| `search_cars` | Filters: `brand` (BMW/MINI/both), `model` (text, e.g. `i4`, `iX1`, `Aceman`), `fuel` (`elektrisch`, `benzine`, `diesel`, `phev`), `price_min`/`price_max` (EUR incl. VAT), `year_min` (first registration), `km_max`, `postcode` + `radius_km`. Returns price, km, registration, WLTP range, battery state of health, warranty, dealer, distance and a detail URL. |
-| `get_car` | One car by id (from `search_cars`), document id or detail URL: full equipment list, flags for **heat pump**, **tow hitch** (`yes`/`prepared`/`not listed`) and **360° camera** (with the option lines that triggered them), towing capacity, warranty programme and months, Car-Pass link, charging data. |
+| `search_cars` | Filters: `brand` (BMW/MINI/both), `model` (text, e.g. `i4`, `iX1`, `Aceman`), `fuel` (`elektrisch`, `benzine`, `diesel`, `phev`), `price_min`/`price_max` (EUR incl. VAT), `year_min` (first registration), `km_max`, `postcode` + `radius_km`. Returns price, km, registration, WLTP range, net battery kWh, battery state of health, warranty, dealer, distance and a detail URL. |
+| `get_car` | One car by id (from `search_cars`), document id or detail URL: full equipment list, flags for **heat pump**, **tow hitch** (`yes`/`prepared`/`not listed`) and **360° camera** (with the option lines that triggered them), towing capacity, net/gross battery kWh, warranty programme and months, Car-Pass link, charging data. |
 
 ## Install
 
