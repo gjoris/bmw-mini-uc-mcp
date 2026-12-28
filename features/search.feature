@@ -20,3 +20,9 @@ Feature: Search used BMW and MINI cars near a postcode
     When I search for "benzine" cars without a location
     Then I get 1 car
     And the first car is a "X1 xDrive20i" from brand "BMW"
+
+  Scenario: Young used MINIs that only the MINI finder lists are included
+    Given the MINI finder also lists a young used MINI at BMW Belgium Luxembourg in Bornem
+    When I search for "elektrisch" cars within 50 km of postcode "2590"
+    Then I get 2 cars
+    And one car comes from "mini.be" at "BMW Belgium Luxembourg NV/SA"

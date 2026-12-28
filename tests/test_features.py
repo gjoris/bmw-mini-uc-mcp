@@ -35,6 +35,13 @@ def mini_with_option(ctx, monkeypatch, option):
     monkeypatch.setattr(server, "client", Client(transport=ctx["svc"].transport()))
 
 
+@given("the MINI finder also lists a young used MINI at BMW Belgium Luxembourg in Bornem")
+def mini_finder_young_used(ctx):
+    ctx["svc"].mini_vehicles = [make_vehicle(
+        "mini_aceman_e.json", "00000000-0000-0000-0000-0000000b0e00", name="BMW Belgium Luxembourg NV/SA",
+        postcode="2880", town="Bornem", street="Lodderstraat 16", reg="2026-06-29")]
+
+
 @given("the server has already used the old key")
 def used_old_key(ctx):
     asyncio.run(server.client.config())
@@ -88,6 +95,11 @@ def first_car_at(ctx, model, dealer, km):
 def first_car_brand(ctx, model, brand):
     c = ctx["res"]["cars"][0]
     assert c["model"] == model and c["brand"] == brand
+
+
+@then(parsers.parse('one car comes from "{source}" at "{dealer}"'))
+def car_from_source(ctx, source, dealer):
+    assert [c for c in ctx["res"]["cars"] if c["source"] == source and c["dealer"]["name"] == dealer]
 
 
 @then(parsers.parse('its detail URL opens on "{prefix}"'))
