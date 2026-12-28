@@ -33,7 +33,9 @@ async def test_search_near_postcode(svc):
     ctx = svc.bodies[0]["searchContext"][0]
     assert ctx["brands"] == {"value": ["BMW", "MINI"]}
     assert ctx["degreeOfElectrificationBasedFuelType"] == {"value": ["ELECTRIC"]}
-    assert ctx["dealerDistance"]["maxDistance"]["distance"] == 50 + server.SERVER_RADIUS_MARGIN_KM
+    # Measured 2026-12-28 (issue #7): the service filters on the car's physical location and matched a
+    # full scan exactly, so only a small margin for coordinate differences is needed.
+    assert ctx["dealerDistance"]["maxDistance"]["distance"] == 52
 
 
 async def test_radius_excludes_far_cars(svc):
