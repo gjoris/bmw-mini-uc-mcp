@@ -13,6 +13,7 @@ import httpx
 FX = Path(__file__).parent / "fixtures"
 VALID_KEY = "7f665f5b3cb8fe8e83293052367c575f666078b87570d5557f02f248ec98"
 SEARCH_PATH = "/vehiclesearch/search/nl-be/vehiclefinder_uc"
+MINI_SEARCH_PATH = "/vehiclesearch/search/nl-be/vehicle_finder"
 
 
 def load(name: str) -> Any:
@@ -74,9 +75,11 @@ class FakeService:
         self.search_error: Exception | None = None
         self.search_status: int | None = None
         self.dealers = {"MI": load("dealers_mini.json"), "BM": {"includedDealers": []}}
+        self.mini_vehicles: list[dict[str, Any]] = []  # stock of the MINI vehicle finder (mini.be)
         self.ignore_range_filters = False  # simulate a service that silently drops filters
         self.requests: list[httpx.Request] = []
         self.bodies: list[dict[str, Any]] = []
+        self.mini_bodies: list[dict[str, Any]] = []
 
     def transport(self) -> httpx.MockTransport:
         return httpx.MockTransport(self.handle)
@@ -95,24 +98,30 @@ class FakeService:
         if url.path == "/dealer/showAll":
             cat = parse_qs(url.query.decode())["category"][0]
             return httpx.Response(200, json=self.dealers.get(cat, {}))
+        if url.path == MINI_SEARCH_PATH:
+            if parse_qs(url.query.decode()).get("brand") != ["MINI"]:
+                return httpx.Response(404, json={"message": "unknown instance"})
+            self.mini_bodies.append(json.loads(request.content))
+            return self.search(request, self.mini_vehicles)
         if url.path == SEARCH_PATH:
             if self.search_error:
                 raise self.search_error
             if self.search_status:
                 return httpx.Response(self.search_status, text="boom")
+            self.bodies.append(json.loads(request.content))
             return self.search(request)
         return httpx.Response(404, text="not found")
 
-    def search(self, request: httpx.Request) -> httpx.Response:
+    def search(self, request: httpx.Request, stock: list[dict[str, Any]] | None = None) -> httpx.Response:
         q = parse_qs(request.url.query.decode())
         n, start = int(q["maxResults"][0]), int(q["startIndex"][0])
         if not 1 <= n <= 12:
             return httpx.Response(400, json={"message": "maxResults must be above or equal to 1 and below or equal to 12"})
         body = json.loads(request.content)
-        self.bodies.append(body)
         ctx = body["searchContext"][0]
         brands = ctx.get("brands", {}).get("value", ["BMW"])
-        hits = [v for v in self.vehicles if v["vehicleSpecification"]["modelAndOption"]["brand"] in brands]
+        stock = self.vehicles if stock is None else stock
+        hits = [v for v in stock if v["vehicleSpecification"]["modelAndOption"]["brand"] in brands]
         fuel = ctx.get("degreeOfElectrificationBasedFuelType", {}).get("value")
         if fuel:
             hits = [
