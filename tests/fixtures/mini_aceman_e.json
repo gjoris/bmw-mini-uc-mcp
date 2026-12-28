@@ -1794,7 +1794,21 @@
      "rearWheelSize": "7Jx17 LM"
     },
     "chargingTimeAC30100": "4:15",
-    "chargingTimeDC31080": "00:29"
+    "chargingTimeDC31080": "00:29",
+    "otdRawData": [
+     {
+      "key": "B_AHLAST_12",
+      "value": "750"
+     },
+     {
+      "key": "B_AHLAST_UB",
+      "value": "750"
+     },
+     {
+      "key": "B_AHLAST_8",
+      "value": "750"
+     }
+    ]
    },
    "emissionData": {
     "ecTypeApprovalNumber": "e1*2018/858*00382*00",

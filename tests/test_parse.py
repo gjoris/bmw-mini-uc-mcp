@@ -130,3 +130,25 @@ def test_match_dealer_street_variants():
 def test_geo_fallback_to_lower_code():
     assert geo.lookup("1001") == geo.lookup("1000")
     assert geo.lookup("5250") is None  # whole hundred missing
+
+
+def test_tow_hitch_preparation_is_not_a_hitch():
+    f = parse.flags([{"name": "Trekhaakvoorbereiding"}], None)
+    assert f["tow_hitch"]["value"] == "prepared"
+    f = parse.flags([{"name": "Trekhaakvoorbereiding"}, {"name": "Aanhangwagenkoppeling (semi-elektrisch wegklapbaar)"}], None)
+    assert f["tow_hitch"]["value"] == "yes"
+    assert f["tow_hitch"]["evidence"] == ["Aanhangwagenkoppeling (semi-elektrisch wegklapbaar)"]
+
+
+def test_heat_pump_option_name():
+    assert parse.flags([{"name": "Warmtepomp"}], None)["heat_pump"]["value"] == "yes"
+
+
+def test_towing_capacity_from_raw_data():
+    d = parse.detail(load("mini_aceman_e.json"))
+    assert d["technical"]["towing_braked_kg"] == 750
+    assert d["technical"]["towing_unbraked_kg"] == 750
+    assert parse.towing({}) == (None, None)
+    raw = {"vehicleSpecification": {"technicalAndEmission": {"technicalData": {"otdRawData": [
+        {"key": "B_AHLAST_8", "value": "1600"}, {"key": "B_AHLAST_12", "value": "1500"}, {"key": "B_AHLAST_UB", "value": "x"}, "junk"]}}}}
+    assert parse.towing(raw) == (1600, None)
