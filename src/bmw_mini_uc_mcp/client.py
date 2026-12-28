@@ -22,6 +22,7 @@ import httpx
 from . import parse
 
 PAGE_URL = os.environ.get("BMWUC_PAGE_URL", "https://www.bmw.be/nl-be/sl/vehiclefinder_uc")
+MINI_PAGE_URL = "https://www.mini.be/nl-be/sl/vehicle_finder"
 # Last key seen in the page config (2026-12-28). Only used when the page
 # cannot be read; a fresh key is always tried first.
 FALLBACK_CONFIG = {
@@ -89,26 +90,33 @@ class Client:
             return hit[1]
         return None
 
+    async def _page_config(self, url: str) -> dict[str, str] | None:
+        try:
+            resp = await self._request("GET", url, headers=PAGE_HEADERS)
+        except httpx.HTTPError:
+            return None
+        if resp.status_code != 200 or len(resp.content) > MAX_BYTES:
+            return None
+        return parse.extract_data_service_config(resp.text)
+
     async def config(self, force: bool = False) -> dict[str, str]:
         if self._config and not force and time.monotonic() - self._config_at < LONG_TTL_S:
             return self._config
-        try:
-            resp = await self._request("GET", PAGE_URL, headers=PAGE_HEADERS)
-            if resp.status_code != 200:
-                raise ApiError(f"HTTP {resp.status_code} for {PAGE_URL}")
-            if len(resp.content) > MAX_BYTES:
-                raise ApiError("vehicle-finder page too large")
-            cfg = parse.extract_data_service_config(resp.text)
-            if not cfg:
-                raise ApiError("no dataService config found in the vehicle-finder page")
-            self._config, self.config_source = cfg, "page"
-        except (httpx.HTTPError, ApiError):
+        cfg = await self._page_config(PAGE_URL)
+        source = "page"
+        if not cfg:
+            # The MINI vehicle finder embeds the same key; keep our own instance.
+            mini = await self._page_config(MINI_PAGE_URL)
+            if mini:
+                cfg = {**FALLBACK_CONFIG, "baseUrl": mini["baseUrl"], "apiKey": mini["apiKey"]}
+                source = "mini page"
+        if not cfg:
             if self._config and not force:
                 return self._config
-            self._config, self.config_source = dict(FALLBACK_CONFIG), "fallback"
+            cfg, source = dict(FALLBACK_CONFIG), "fallback"
+        self._config, self.config_source = cfg, source
         self._config_at = time.monotonic()
-        assert self._config is not None
-        return self._config
+        return cfg
 
     async def _send(self, method: str, path: str, body: Any, force_config: bool) -> httpx.Response:
         cfg = await self.config(force=force_config)
