@@ -28,12 +28,15 @@ logging.getLogger("httpx").setLevel(logging.WARNING)  # keep stderr quiet
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=True)
 
 client = Client()
-_vehicles: dict[str, dict[str, Any]] = {}  # raw vehicles seen in searches, by vssId
+_vehicles: dict[str, tuple[dict[str, Any], str]] = {}  # raw vehicles seen in searches: vssId -> (vehicle, source)
+SOURCE_BMW, SOURCE_MINI = "bmw.be", "mini.be"
+# The MINI finder also lists new cars; a registration date keeps only used ones.
+REGISTERED = [{"minValue": "2000-01-01"}]
 server = MCPServer(
     name="bmw-mini-uc",
     instructions=(
         "Read-only access to the used-car stock of BMW Premium Selection and MINI Next in "
-        "Belgium (bmw.be vehicle finder). search_cars lists cars (filters: brand, model, fuel, "
+        "Belgium (bmw.be and mini.be vehicle finders). search_cars lists cars (filters: brand, model, fuel, "
         "price, year, km, postcode + radius); get_car gives equipment with heat-pump/tow-hitch/"
         "360-camera flags and the warranty. Requests are throttled (>=1 s per call, 12 cars per "
         "call), so a broad search can take tens of seconds: filter by fuel and postcode/radius. "
@@ -80,13 +83,13 @@ def _coords(loc: dict[str, Any], dealers: list[dict[str, Any]]) -> tuple[float, 
     return None
 
 
-async def _fetch_all(context: dict[str, Any]) -> tuple[list[dict[str, Any]], int, bool]:
-    first = await client.search_page(context, 0)
+async def _fetch_all(context: dict[str, Any], mini: bool = False) -> tuple[list[dict[str, Any]], int, bool]:
+    first = await client.search_page(context, 0, mini=mini)
     total = int(parse.g(first, "metadata.totalCount", 0) or 0)
     hits = [h.get("vehicle") for h in first.get("hits", []) if isinstance(h, dict)]
     pages = min((total + PAGE_SIZE - 1) // PAGE_SIZE, MAX_PAGES)
     for p in range(1, pages):
-        page = await client.search_page(context, p * PAGE_SIZE)
+        page = await client.search_page(context, p * PAGE_SIZE, mini=mini)
         new = [h.get("vehicle") for h in page.get("hits", []) if isinstance(h, dict)]
         if not new:
             break
@@ -152,14 +155,29 @@ async def search_cars(
             "value": {"latitude": origin[1], "longitude": origin[2]},
             "maxDistance": {"distance": float(radius_km) + SERVER_RADIUS_MARGIN_KM, "unit": "km"},
         }
-    vehicles, total, truncated = await _fetch_all(context)
+    sources = [(SOURCE_BMW, False, context)]
+    if "MINI" in brands:
+        mini_ctx = {**context, "brands": {"value": ["MINI"]}}
+        mini_ctx.setdefault("initialRegistrationDateRanges", REGISTERED)
+        sources.append((SOURCE_MINI, True, mini_ctx))
+    vehicles: list[tuple[dict[str, Any], str]] = []
+    seen: set[str] = set()
+    total, truncated = 0, False
+    for src, mini, ctx in sources:
+        found, n, cut = await _fetch_all(ctx, mini=mini)
+        total, truncated = total + n, truncated or cut
+        for v in found:
+            if v["vssId"] not in seen:
+                seen.add(v["vssId"])
+                vehicles.append((v, src))
     dealers = await _dealer_index() if origin else []
     model_n = parse.norm(model) if model else None
 
     out = []
-    for v in vehicles:
-        _vehicles[v["vssId"]] = v
+    for v, src in vehicles:
+        _vehicles[v["vssId"]] = (v, src)
         c = parse.summarize(v)
+        c["source"] = src
         if model_n:
             hay = parse.norm(f"{c['model']} {c['model_range']} {parse.g(v, 'vehicleSpecification.modelAndOption.marketingModelRange')}")
             if model_n not in hay:
@@ -197,7 +215,7 @@ async def search_cars(
     }
     if truncated:
         result["warning"] = (
-            f"only the first {MAX_PAGES * PAGE_SIZE} of {total} matching cars were scanned; "
+            f"not all {total} matching cars were scanned (at most {MAX_PAGES * PAGE_SIZE} per finder); "
             "add fuel, brand or postcode+radius to narrow the search"
         )
     if origin:
@@ -222,20 +240,28 @@ async def get_car(car: str, brand: str | None = None) -> dict[str, Any]:
     if m:
         vss = m.group(0).lower()
         if vss in _vehicles:
-            return parse.detail(_vehicles[vss])
+            return _detail(*_vehicles[vss])
         flt: dict[str, Any] = {"vssIds": {"value": [vss]}}
     elif DOC_RE.match(s):
         flt = {"documentIds": {"value": [s]}}
     else:
         raise ValueError("car must be an id from search_cars or a detail URL")
     # The service only returns a car when its brand is in the filter.
-    for b in _brands(brand):
-        page = await client.search_page({"brands": {"value": [b]}, **flt}, 0)
+    lookups = [(b, False) for b in _brands(brand)]
+    if any(b == "MINI" for b, _ in lookups):
+        lookups.append(("MINI", True))
+    for b, mini in lookups:
+        page = await client.search_page({"brands": {"value": [b]}, **flt}, 0, mini=mini)
         hits = [h.get("vehicle") for h in page.get("hits", []) if isinstance(h, dict)]
         if hits and isinstance(hits[0], dict):
-            _vehicles[hits[0]["vssId"]] = hits[0]
-            return parse.detail(hits[0])
+            src = SOURCE_MINI if mini else SOURCE_BMW
+            _vehicles[hits[0]["vssId"]] = (hits[0], src)
+            return _detail(hits[0], src)
     raise ValueError(f"car {s} not found: probably sold or withdrawn")
+
+
+def _detail(v: dict[str, Any], source: str) -> dict[str, Any]:
+    return {**parse.detail(v), "source": source}
 
 
 def main() -> None:
