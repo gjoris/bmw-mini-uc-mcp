@@ -71,8 +71,8 @@ A search for electric cars within 50 km of a postcode takes about a minute the f
   on ~40% of the electric cars); `prepared` means only the preparation (`S08SL`). The homologated
   towing capacity comes from the raw technical data (`towing_braked_kg`, `towing_unbraked_kg`). A
   heat pump is only listed as `S04T9` "Warmtepomp" (seen on the MINI Cooper SE F56); for other models
-  `not listed` does not mean absent. The 360° camera flag is derived from "Parking Assistant Plus" /
-  "Parking Assistant Pack Plus".
+  `not listed` does not mean absent. The 360° camera flag is derived from "Parking Assistant (Pack)
+  Plus" / "Parking Assistant Pack Professional".
 - **Undocumented API.** Field names (`offerPrices[buNo].offerGrossPrice`, `warrantyInfo`, …) can
   change without notice.
 
