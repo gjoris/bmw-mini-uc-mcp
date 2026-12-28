@@ -90,6 +90,11 @@ uv run pytest -q --cov                  # offline unit + BDD tests, 100% line/br
 uv run python scripts/stdio_smoke.py    # live test over stdio (2590 Berlaar, 50 km, electric)
 ```
 
+## Contributing and releases
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the TDD/BDD rules, the 100% coverage gate and the release
+process, and [CHANGELOG.md](CHANGELOG.md) for what changed.
+
 ## Licence
 
 MIT. Postcode coordinates: [GeoNames](https://www.geonames.org/) (CC BY 4.0).
