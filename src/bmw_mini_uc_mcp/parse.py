@@ -150,6 +150,7 @@ def summarize(v: dict[str, Any]) -> dict[str, Any]:
         "year": int(reg[:4]) if isinstance(reg, str) and reg[:4].isdigit() else None,
         "power_kw": _int(g(t, "power.kW")),
         "wltp_range_km": _int(g(e, "wltpPureElectricRange.km.combined") or g(e, "wltpAllElectricRange.km.combined")),
+        "battery_net_kwh": battery_kwh(v)[0],
         "battery_soh_pct": _int(lc.get("batteryStateOfHealth")),
         "colour": g(m, "color.clusterFine"),
         "programme": lc.get("usedCarProgram"),
@@ -194,13 +195,28 @@ def flags(eq: list[dict[str, Any]], free_text: str | None) -> dict[str, Any]:
     return out
 
 
+def raw_data(v: dict[str, Any]) -> dict[str, float]:
+    """Numeric values of technicalData.otdRawData (homologation data), by key."""
+    raw = g(v, "vehicleSpecification.technicalAndEmission.technicalData.otdRawData", []) or []
+    out: dict[str, float] = {}
+    for kv in raw:
+        n = _num(kv.get("value")) if isinstance(kv, dict) else None
+        if n is not None:
+            out[str(kv.get("key"))] = n
+    return out
+
+
+def battery_kwh(v: dict[str, Any]) -> tuple[float | None, float | None]:
+    """Battery energy (net, gross) in kWh; older cars use the G_BAT_* keys."""
+    d = raw_data(v)
+    net = d.get("BAT_REESS_ENERINH_NET", d.get("G_BAT_NETTO"))
+    gross = d.get("BAT_REESS_ENERINH_BRUT", d.get("G_BAT_BRUTTO"))
+    return net, gross
+
+
 def towing(v: dict[str, Any]) -> tuple[int | None, int | None]:
     """Homologated towing capacity (braked, unbraked) in kg from the raw technical data."""
-    raw = g(v, "vehicleSpecification.technicalAndEmission.technicalData.otdRawData", []) or []
-    vals: dict[str, int] = {}
-    for kv in raw:
-        if isinstance(kv, dict) and str(kv.get("value", "")).isdigit():
-            vals[str(kv.get("key"))] = int(kv["value"])
+    vals = {k: int(x) for k, x in raw_data(v).items()}
     braked = [vals[k] for k in ("B_AHLAST_12", "B_AHLAST_12_GEN", "B_AHLAST_8") if k in vals]
     return (max(braked) if braked else None), vals.get("B_AHLAST_UB")
 
@@ -225,6 +241,8 @@ def detail(v: dict[str, Any]) -> dict[str, Any]:
         "production_date": g(v, "ordering.productionData.productionDate"),
         "drive": g(v, "vehicleSpecification.modelAndOption.marketingDriveType"),
         "technical": {
+            "battery_net_kwh": battery_kwh(v)[0],
+            "battery_gross_kwh": battery_kwh(v)[1],
             "battery_ah": _num(g(t, "electricBatteryCapacity.Ah")),
             "consumption_kwh_100km": _num(g(e, "wltpElectricConsumption.kWh/100km.combined")),
             "wltp_range_km_city": _int(g(e, "wltpPureElectricRange.km.city")),
