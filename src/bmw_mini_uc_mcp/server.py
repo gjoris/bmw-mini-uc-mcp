@@ -134,6 +134,19 @@ async def search_cars(
     context: dict[str, Any] = {"brands": {"value": brands}}
     if fuel_code:
         context["degreeOfElectrificationBasedFuelType"] = {"value": [fuel_code]}
+    # Measured 2026-12-28 (issue #2): these service filters give exactly the same cars as the local
+    # checks below (price = dealer asking price), and cut the number of 12-car pages.
+    price: dict[str, Any] = {}
+    if price_min is not None:
+        price["minValue"] = {"amount": int(price_min), "currency": "EUR"}
+    if price_max is not None:
+        price["maxValue"] = {"amount": int(price_max), "currency": "EUR"}
+    if price:
+        context["price"] = [price]
+    if km_max is not None:
+        context["usedCarData"] = {"mileageRanges": [{"maxValue": int(km_max)}]}
+    if year_min is not None:
+        context["initialRegistrationDateRanges"] = [{"minValue": f"{int(year_min):04d}-01-01"}]
     if origin and radius_km is not None:
         context["dealerDistance"] = {
             "value": {"latitude": origin[1], "longitude": origin[2]},
