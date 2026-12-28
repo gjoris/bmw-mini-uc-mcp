@@ -33,9 +33,11 @@ claude mcp add --scope user bmw-mini-uc -- uv run --directory /path/to/bmw-mini-
 
 - The vehicle-finder page embeds a JSON config with `general.dataService` (`baseUrl`, `apiKey`,
   `locale`, `instanceName`). The server reads it from the page, so the API key is refreshed
-  automatically (every 12 h, and immediately when the service answers 401/403). If the page cannot
-  be read, the last known key is used (`key_source: "fallback"` in the output); override with
-  `BMWUC_API_KEY`.
+  automatically (every 12 h, and immediately when the service answers 401/403). If the BMW page
+  cannot be read, the key is taken from the MINI vehicle finder (same key, `key_source: "mini page"`);
+  if that fails too, the last known key is used (`key_source: "fallback"`); override it with
+  `BMWUC_API_KEY`. A weekly GitHub Actions job (`live-check`) fails when the key no longer comes from
+  the BMW page.
 - Search: `POST {baseUrl}/vehiclesearch/search/nl-be/vehiclefinder_uc?maxResults=12&startIndex=N`
   with `{"searchContext":[{"brands":{"value":["BMW","MINI"]}, ...}]}`. The service returns at most
   12 cars per call, so the server pages through all results.
@@ -56,8 +58,8 @@ A search for electric cars within 50 km of a postcode takes about a minute the f
 ## Fragile parts
 
 - **API key / page config.** The key and the config shape come from the page. If BMW changes the
-  markup or the CDN blocks the page request, the server falls back to the last known key, which
-  works only as long as BMW does not rotate it.
+  markup or the CDN blocks the page request, the server tries the MINI page and then the last known
+  key, which works only as long as BMW does not rotate it. The weekly `live-check` job flags this.
 - **Detail URL.** BMW cars: `https://www.bmw.be/nl-be/sl/vehiclefinder_uc#/details/<vssId>/<buNo>`,
   MINI cars: `https://www.mini.be/nl-be/sl/vehicle_finder#/details/<vssId>/<buNo>` (a MINI does not
   open on bmw.be). Checked in headless Chrome on 2026-12-28; the URL scheme comes from the site's
