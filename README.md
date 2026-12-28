@@ -1,5 +1,12 @@
 # bmw-mini-uc-mcp
 
+[![CI](https://github.com/gjoris/bmw-mini-uc-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gjoris/bmw-mini-uc-mcp/actions/workflows/ci.yml?query=branch%3Amain)
+[![Live check](https://github.com/gjoris/bmw-mini-uc-mcp/actions/workflows/live.yml/badge.svg)](https://github.com/gjoris/bmw-mini-uc-mcp/actions/workflows/live.yml)
+[![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/gjoris/bmw-mini-uc-mcp/blob/main/CONTRIBUTING.md#tests-first-tdd-and-bdd)
+[![Release](https://img.shields.io/github/v/release/gjoris/bmw-mini-uc-mcp)](https://github.com/gjoris/bmw-mini-uc-mcp/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/gjoris/bmw-mini-uc-mcp)](https://github.com/gjoris/bmw-mini-uc-mcp/blob/main/LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](https://github.com/gjoris/bmw-mini-uc-mcp/blob/main/pyproject.toml)
+
 Read-only [MCP](https://modelcontextprotocol.io) server (stdio) for the used-car stock of
 **BMW Premium Selection** and **MINI Next** in Belgium, as shown in the BMW vehicle finder at
 <https://www.bmw.be/nl-be/sl/vehiclefinder_uc>.
