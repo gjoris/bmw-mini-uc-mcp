@@ -7,7 +7,18 @@ import re
 import unicodedata
 from typing import Any
 
-DETAIL_URL = "https://www.bmw.be/nl-be/sl/vehiclefinder_uc#/details/{vss_id}/{buno}"
+# Checked in headless Chrome on 2026-12-28: a MINI only opens on mini.be, a BMW on bmw.be.
+DETAIL_URLS = {
+    "BMW": "https://www.bmw.be/nl-be/sl/vehiclefinder_uc#/details/{vss_id}/{buno}",
+    "MINI": "https://www.mini.be/nl-be/sl/vehicle_finder#/details/{vss_id}/{buno}",
+}
+
+
+def detail_url(brand: str | None, vss_id: str | None, buno: str | None) -> str | None:
+    if not vss_id:
+        return None
+    tpl = DETAIL_URLS.get(str(brand or "").upper(), DETAIL_URLS["BMW"])
+    return tpl.format(vss_id=vss_id, buno=buno or "").rstrip("/")
 
 FUELS = {
     "elektrisch": "ELECTRIC", "electric": "ELECTRIC", "ev": "ELECTRIC", "bev": "ELECTRIC",
@@ -140,7 +151,7 @@ def summarize(v: dict[str, Any]) -> dict[str, Any]:
         "usage_state": g(v, "ordering.orderData.usageState"),
         "sales_state": g(v, "salesProcess.type"),
         "dealer": loc,
-        "url": DETAIL_URL.format(vss_id=vss, buno=loc["buno"] or "") if vss else None,
+        "url": detail_url(m.get("brand"), vss, loc["buno"]),
     }
 
 

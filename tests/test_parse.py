@@ -43,7 +43,7 @@ def test_summarize_mini():
     assert c["wltp_range_km"] == 303
     assert c["dealer"]["name"] == "Ottevaere"
     assert c["dealer"]["postcode"] == "3191"
-    assert c["url"].endswith("#/details/01913275-9961-79f6-b237-94b2f1296dab/05662")
+    assert c["url"] == "https://www.mini.be/nl-be/sl/vehicle_finder#/details/01913275-9961-79f6-b237-94b2f1296dab/05662"
 
 
 def test_summarize_bmw_petrol():
@@ -53,6 +53,12 @@ def test_summarize_bmw_petrol():
     assert c["price_eur"] == 26595
     assert c["programme"] == "BMW Premium Selection"
     assert c["wltp_range_km"] is None
+    assert c["url"].startswith("https://www.bmw.be/nl-be/sl/vehiclefinder_uc#/details/01a182a3-")
+
+
+def test_detail_url_without_buno():
+    assert parse.detail_url("BMW", "abc", None) == "https://www.bmw.be/nl-be/sl/vehiclefinder_uc#/details/abc"
+    assert parse.detail_url("MINI", None, "1") is None
 
 
 def test_detail_flags_mini():
