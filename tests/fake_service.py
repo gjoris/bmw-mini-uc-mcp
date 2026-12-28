@@ -63,6 +63,8 @@ class FakeService:
         self.page_status = 200
         self.page_html = (FX / "page_config_excerpt.html").read_text("utf-8")
         self.page_error: Exception | None = None
+        self.mini_page_status = 200
+        self.mini_page_html = self.page_html.replace("vehiclefinder_uc", "vehicle_finder")
         self.search_error: Exception | None = None
         self.search_status: int | None = None
         self.dealers = {"MI": load("dealers_mini.json"), "BM": {"includedDealers": []}}
@@ -75,6 +77,8 @@ class FakeService:
     def handle(self, request: httpx.Request) -> httpx.Response:
         self.requests.append(request)
         url = request.url
+        if url.host == "www.mini.be":
+            return httpx.Response(self.mini_page_status, text=self.mini_page_html)
         if url.host == "www.bmw.be":
             if self.page_error:
                 raise self.page_error
