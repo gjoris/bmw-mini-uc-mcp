@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-28
+
 ### Added
 - `search_cars`: BMW Premium Selection and MINI Next used cars in Belgium, filtered by brand, model,
   fuel, price, first-registration year, km and postcode + radius, with straight-line distance.
@@ -26,3 +28,6 @@ All notable changes to this project are documented here. The format follows
 - A tow-hitch preparation is no longer reported as a tow hitch; Parking Assistant Pack
   Professional counts as 360° camera (#1).
 - A key that is still rejected after a refresh now gives a clear error.
+
+[Unreleased]: https://github.com/gjoris/bmw-mini-uc-mcp/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/gjoris/bmw-mini-uc-mcp/releases/tag/v1.0.0

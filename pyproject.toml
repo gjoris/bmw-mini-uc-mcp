@@ -1,6 +1,6 @@
 [project]
 name = "bmw-mini-uc-mcp"
-version = "0.1.0"
+version = "1.0.0"
 description = "Read-only MCP server for BMW Premium Selection and MINI Next used cars in Belgium"
 readme = "README.md"
 requires-python = ">=3.12"
