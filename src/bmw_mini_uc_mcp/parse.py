@@ -34,14 +34,13 @@ FLAG_PATTERNS = {
     "heat_pump": re.compile(r"warmtepomp|heat ?pump|w[äa]rmepumpe|pompe [àa] chaleur", re.I),
     "tow_hitch": re.compile(r"trekhaak|aanhangwagen|tow ?(bar|hitch)|anh[äa]ngerkupplung|attelage", re.I),
     "camera_360": re.compile(
-        r"360|surround ?view|top ?view|parking assistant (pack )?plus|parking assistant professional|"
-        r"parking assistant pack plus",
+        r"360|surround ?view|top ?view|parking assistant (pack )?(plus|professional)",
         re.I,
     ),
 }
 TOW_PREPARATION = re.compile(r"voorbereiding|preparation|vorbereitung|pr[ée]paration|prepared", re.I)
 FLAG_NOTES = {
-    "camera_360": "derived: BMW/MINI 'Parking Assistant Plus'/'Parking Assistant Pack Plus' include Surround/Top View",
+    "camera_360": "derived: BMW/MINI 'Parking Assistant (Pack) Plus/Professional' include Surround/Top View",
     "heat_pump": (
         "only listed as option S04T9 'Warmtepomp' (seen on the MINI Cooper SE F56); for other models "
         "'not listed' does not mean absent: check with the dealer"
