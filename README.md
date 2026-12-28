@@ -1,0 +1,80 @@
+# bmw-mini-uc-mcp
+
+Read-only [MCP](https://modelcontextprotocol.io) server (stdio) for the used-car stock of
+**BMW Premium Selection** and **MINI Next** in Belgium, as shown in the BMW vehicle finder at
+<https://www.bmw.be/nl-be/sl/vehiclefinder_uc>.
+
+Unofficial. Not affiliated with BMW AG or BMW Belux.
+
+## Tools
+
+| Tool | What it does |
+|------|--------------|
+| `search_cars` | Filters: `brand` (BMW/MINI/both), `model` (text, e.g. `i4`, `iX1`, `Aceman`), `fuel` (`elektrisch`, `benzine`, `diesel`, `phev`), `price_min`/`price_max` (EUR incl. VAT), `year_min` (first registration), `km_max`, `postcode` + `radius_km`. Returns price, km, registration, WLTP range, battery state of health, warranty, dealer, distance and a detail URL. |
+| `get_car` | One car by id (from `search_cars`), document id or detail URL: full equipment list, flags for **heat pump**, **tow hitch** and **360° camera** (with the option lines that triggered them), warranty programme and months, Car-Pass link, charging data. |
+
+## Install
+
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12+.
+
+```bash
+git clone https://github.com/gjoris/bmw-mini-uc-mcp.git
+cd bmw-mini-uc-mcp
+uv sync
+```
+
+Register it with Claude Code (user scope):
+
+```bash
+claude mcp add --scope user bmw-mini-uc -- uv run --directory /path/to/bmw-mini-uc-mcp bmw-mini-uc-mcp
+```
+
+## How it works
+
+- The vehicle-finder page embeds a JSON config with `general.dataService` (`baseUrl`, `apiKey`,
+  `locale`, `instanceName`). The server reads it from the page, so the API key is refreshed
+  automatically (every 12 h, and immediately when the service answers 401/403). If the page cannot
+  be read, the last known key is used (`key_source: "fallback"` in the output); override with
+  `BMWUC_API_KEY`.
+- Search: `POST {baseUrl}/vehiclesearch/search/nl-be/vehiclefinder_uc?maxResults=12&startIndex=N`
+  with `{"searchContext":[{"brands":{"value":["BMW","MINI"]}, ...}]}`. The service returns at most
+  12 cars per call, so the server pages through all results.
+- Brand, fuel and distance are filtered by the service (`brands`,
+  `degreeOfElectrificationBasedFuelType`, `dealerDistance` with a 20 km margin). Model, price, year,
+  km and the exact radius are filtered locally. The distance is a straight line from the postcode
+  centroid to the car's physical location (dealer coordinates from `dealer/showAll`, otherwise the
+  dealer's postcode centroid).
+- The same instance holds both BMW Premium Selection and MINI Next cars.
+- Politeness: one request at a time, ≥1.1 s apart (`BMWUC_MIN_INTERVAL_S`), in-memory cache of 15
+  min (`BMWUC_CACHE_TTL_S`), at most 60 pages (720 cars) per search (`BMWUC_MAX_PAGES`).
+- Downloaded content is treated as untrusted data: it is parsed as JSON or scanned with regular
+  expressions, never executed. The config's `baseUrl` is only accepted on BMW-owned hosts.
+
+A search for electric cars within 50 km of a postcode takes about a minute the first time
+(~30 pages); repeats within 15 minutes are instant.
+
+## Fragile parts
+
+- **API key / page config.** The key and the config shape come from the page. If BMW changes the
+  markup or the CDN blocks the page request, the server falls back to the last known key, which
+  works only as long as BMW does not rotate it.
+- **Detail URL.** `https://www.bmw.be/nl-be/sl/vehiclefinder_uc#/details/<vssId>/<buNo>` is derived
+  from the site's router code (`/details/:id/:buno?`, hash routing) and has not been checked in a
+  browser.
+- **Bot protection.** bmw.be resets connections from clients that do not send browser-like headers.
+- **Equipment flags.** A heat pump or tow hitch does not appear as an option in the data, so those
+  flags are almost always `not listed` — which does not mean absent. The 360° camera flag is derived
+  from "Parking Assistant Plus" / "Parking Assistant Pack Plus".
+- **Undocumented API.** Field names (`offerPrices[buNo].offerGrossPrice`, `warrantyInfo`, …) can
+  change without notice.
+
+## Development
+
+```bash
+uv run pytest -q                        # offline unit tests on fixtures
+uv run python scripts/stdio_smoke.py    # live test over stdio (2590 Berlaar, 50 km, electric)
+```
+
+## Licence
+
+MIT. Postcode coordinates: [GeoNames](https://www.geonames.org/) (CC BY 4.0).
