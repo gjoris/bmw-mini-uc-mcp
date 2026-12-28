@@ -20,4 +20,20 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-bdd>=9.0.1",
+    "pytest-cov>=7.1.0",
 ]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+bdd_features_base_dir = "features"
+
+[tool.coverage.run]
+source = ["bmw_mini_uc_mcp"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
