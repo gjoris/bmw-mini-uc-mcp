@@ -1807,6 +1807,14 @@
      {
       "key": "B_AHLAST_8",
       "value": "750"
+     },
+     {
+      "key": "BAT_REESS_ENERINH_NET",
+      "value": "38.5"
+     },
+     {
+      "key": "BAT_REESS_ENERINH_BRUT",
+      "value": "42.5"
      }
     ]
    },

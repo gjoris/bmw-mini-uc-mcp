@@ -158,3 +158,20 @@ def test_camera_from_parking_assistant_pack_professional():
     f = parse.flags([{"name": "Parking Assistant Pack Professional"}], None)
     assert f["camera_360"]["value"] == "yes"
     assert parse.flags([{"name": "Parking Assistant Pack"}], None)["camera_360"]["value"] == "not listed"
+
+
+def test_battery_kwh_from_raw_data():
+    v = load("mini_aceman_e.json")
+    assert parse.summarize(v)["battery_net_kwh"] == 38.5
+    t = parse.detail(v)["technical"]
+    assert (t["battery_net_kwh"], t["battery_gross_kwh"]) == (38.5, 42.5)
+
+
+def test_battery_kwh_older_keys_and_missing():
+    old = {"vehicleSpecification": {"technicalAndEmission": {"technicalData": {"otdRawData": [
+        {"key": "G_BAT_NETTO", "value": "28.9"}, {"key": "G_BAT_BRUTTO", "value": "32.64"}]}}}}
+    assert parse.battery_kwh(old) == (28.9, 32.64)
+    gross_only = {"vehicleSpecification": {"technicalAndEmission": {"technicalData": {"otdRawData": [
+        {"key": "BAT_REESS_ENERINH_BRUT", "value": "32.6"}, {"key": "BAT_REESS_ENERINH_NET", "value": "n/a"}]}}}}
+    assert parse.battery_kwh(gross_only) == (None, 32.6)
+    assert parse.battery_kwh({}) == (None, None)
