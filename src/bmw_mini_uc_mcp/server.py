@@ -226,7 +226,3 @@ async def get_car(car: str, brand: str | None = None) -> dict[str, Any]:
 
 def main() -> None:
     server.run()
-
-
-if __name__ == "__main__":
-    main()
