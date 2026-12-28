@@ -56,6 +56,12 @@ def make_vehicle(
     return v
 
 
+def _price(v: dict[str, Any]) -> int | None:
+    from bmw_mini_uc_mcp.parse import offer_price
+
+    return offer_price(v)
+
+
 class FakeService:
     def __init__(self, vehicles: list[dict[str, Any]] | None = None) -> None:
         self.vehicles = vehicles if vehicles is not None else [load("mini_aceman_e.json"), load("bmw_x1_used.json")]
@@ -116,5 +122,13 @@ class FakeService:
             hits = [v for v in hits if v["vssId"] in ctx["vssIds"]["value"]]
         if "documentIds" in ctx:
             hits = [v for v in hits if v["documentId"] in ctx["documentIds"]["value"]]
+        for rng in ctx.get("price", []):
+            lo = rng.get("minValue", {}).get("amount", 0)
+            hi = rng.get("maxValue", {}).get("amount", 10**9)
+            hits = [v for v in hits if lo <= (_price(v) or -1) <= hi]
+        for rng in ctx.get("usedCarData", {}).get("mileageRanges", []):
+            hits = [v for v in hits if (v["vehicleLifeCycle"].get("mileage", {}).get("km") or 10**9) <= rng["maxValue"]]
+        for rng in ctx.get("initialRegistrationDateRanges", []):
+            hits = [v for v in hits if (v["ordering"]["retailData"].get("initialRegistrationDate") or "") >= rng["minValue"]]
         page = hits[start : start + n]
         return httpx.Response(201, json={"metadata": {"totalCount": len(hits)}, "hits": [{"score": 0, "vehicle": v} for v in page]})
