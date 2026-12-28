@@ -100,3 +100,33 @@ def test_match_dealer():
 def test_geo_lookup():
     assert geo.lookup("2590")[0] == "Berlaar"
     assert geo.lookup("abcd") is None
+
+
+def test_extract_config_incomplete():
+    page = '{"dataService":{"baseUrl":"https://x.bmw.cloud","apiKey":"0123456789abcdef0123","locale":"nl-be"}}'
+    assert parse.extract_data_service_config(page) is None
+
+
+def test_equipment_skips_unnamed_and_hidden():
+    v = {"vehicleSpecification": {"modelAndOption": {"equipments": {
+        "A": {"name": {}},
+        "B": {"displayType": "IN_MARKET_NOT_VISIBLE", "name": {"nl_BE": "x"}},
+        "C": "junk",
+        "D": {"name": {"default_BE": "Trekhaak"}},
+    }}}}
+    assert [e["code"] for e in parse.equipment(v)] == ["D"]
+    assert parse.equipment({}) == []
+
+
+def test_match_dealer_street_variants():
+    a = {"postalCode": "2000", "street": "Kerkstraat 1", "lat": 1.0, "lng": 1.0}
+    b = {"postalCode": "2000", "street": "Leien 5", "lat": 2.0, "lng": 2.0}
+    c = {"postalCode": "2000", "street": None, "lat": 3.0, "lng": 3.0}
+    assert parse.match_dealer({"postcode": "2000", "street": "Leien 99"}, [c, a, b]) is b
+    assert parse.match_dealer({"postcode": "2000", "street": "Elders 1"}, [a, b]) is a
+    assert parse.match_dealer({"postcode": "2000", "street": None}, [b, a]) is b
+
+
+def test_geo_fallback_to_lower_code():
+    assert geo.lookup("1001") == geo.lookup("1000")
+    assert geo.lookup("5250") is None  # whole hundred missing
