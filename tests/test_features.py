@@ -37,6 +37,11 @@ def page_down(ctx):
     ctx["svc"].page_status = 503
 
 
+@given("the MINI vehicle-finder page is down")
+def mini_page_down(ctx):
+    ctx["svc"].mini_page_status = 503
+
+
 @when("BMW rotates the key on the page")
 def rotate(ctx):
     svc = ctx["svc"]

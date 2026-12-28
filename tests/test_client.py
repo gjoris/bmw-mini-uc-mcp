@@ -28,9 +28,21 @@ async def test_reads_key_from_page():
     assert len(svc.requests) == 1  # cached
 
 
-async def test_fallback_when_page_fails():
+async def test_mini_page_when_bmw_page_fails():
     svc, c = make()
     svc.page_status = 503
+    svc.key = "minikey0123456789abcdef"
+    svc.mini_page_html = svc.mini_page_html.replace(VALID_KEY, svc.key)
+    cfg = await c.config()
+    assert c.config_source == "mini page"
+    assert cfg["apiKey"] == svc.key
+    assert cfg["instanceName"] == "vehiclefinder_uc"  # the MINI page's own instance is not used
+
+
+async def test_fallback_when_both_pages_fail():
+    svc, c = make()
+    svc.page_status = 503
+    svc.mini_page_status = 503
     cfg = await c.config()
     assert c.config_source == "fallback"
     assert cfg["apiKey"] == client_mod.FALLBACK_CONFIG["apiKey"]
@@ -39,10 +51,11 @@ async def test_fallback_when_page_fails():
 async def test_fallback_on_network_error_and_missing_config():
     svc, c = make()
     svc.page_error = httpx.ConnectError("reset")
+    svc.mini_page_status = 500
     await c.config()
     assert c.config_source == "fallback"
     svc.page_error = None
-    svc.page_html = "<html>no config</html>"
+    svc.page_html = svc.mini_page_html = "<html>no config</html>"
     await c.config(force=True)
     assert c.config_source == "fallback"
 
@@ -51,7 +64,7 @@ async def test_keeps_previous_config_when_refresh_fails(monkeypatch):
     svc, c = make()
     await c.config()
     monkeypatch.setattr(client_mod, "LONG_TTL_S", -1)  # expire
-    svc.page_status = 500
+    svc.page_status = svc.mini_page_status = 500
     cfg = await c.config()
     assert c.config_source == "page" and cfg["apiKey"] == VALID_KEY
 
