@@ -74,6 +74,7 @@ class FakeService:
         self.search_error: Exception | None = None
         self.search_status: int | None = None
         self.dealers = {"MI": load("dealers_mini.json"), "BM": {"includedDealers": []}}
+        self.ignore_range_filters = False  # simulate a service that silently drops filters
         self.requests: list[httpx.Request] = []
         self.bodies: list[dict[str, Any]] = []
 
@@ -122,6 +123,8 @@ class FakeService:
             hits = [v for v in hits if v["vssId"] in ctx["vssIds"]["value"]]
         if "documentIds" in ctx:
             hits = [v for v in hits if v["documentId"] in ctx["documentIds"]["value"]]
+        if self.ignore_range_filters:
+            ctx = {k: x for k, x in ctx.items() if k not in ("price", "usedCarData", "initialRegistrationDateRanges")}
         for rng in ctx.get("price", []):
             lo = rng.get("minValue", {}).get("amount", 0)
             hi = rng.get("maxValue", {}).get("amount", 10**9)

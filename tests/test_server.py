@@ -56,6 +56,7 @@ async def test_distance_from_postcode_centroid_and_unknown(svc):
 
 
 async def test_filters(svc):
+    svc.ignore_range_filters = True  # the local checks must still hold
     svc.vehicles = (
         [make_vehicle("mini_aceman_e.json", "cheap", price=20000, km=5000, reg="2024-01-01")]
         + [make_vehicle("mini_aceman_e.json", "dear", price=40000, km=80000, reg="2021-01-01", model="MINI Countryman E")]
@@ -84,6 +85,7 @@ async def test_missing_values_fail_filters(svc):
     v["vehicleLifeCycle"]["mileage"] = {}
     v["ordering"]["retailData"]["initialRegistrationDate"] = None
     svc.vehicles = [v, make_vehicle("mini_aceman_e.json", "full", price=1)]
+    svc.ignore_range_filters = True
     for kw in ({"price_min": 1}, {"price_max": 10**6}, {"year_min": 2000}, {"km_max": 10**6}):
         r = await server.search_cars(brand="MINI", **kw)
         assert "bare" not in [c["id"] for c in r["cars"]], kw
