@@ -50,7 +50,11 @@ claude mcp add --scope user bmw-mini-uc -- uv run --directory /path/to/bmw-mini-
   are filtered locally. The distance is a straight line from the postcode
   centroid to the car's physical location (dealer coordinates from `dealer/showAll`, otherwise the
   dealer's postcode centroid).
-- The same instance holds both BMW Premium Selection and MINI Next cars.
+- The BMW instance (`vehiclefinder_uc`) holds both BMW Premium Selection and MINI Next cars. For MINI
+  the server also queries the MINI finder (`vehicle_finder?brand=MINI`, as on mini.be), which lists
+  extra cars such as young used MINI Next cars sold by BMW Belgium Luxembourg; new cars there are
+  left out with a registration-date filter. Results are merged on `vssId`; `source` says where a car
+  came from. On 2026-12-28 this added 13 MINIs within 50 km of 2590 (32 → 45).
 - Politeness: one request at a time, ≥1.1 s apart (`BMWUC_MIN_INTERVAL_S`), in-memory cache of 15
   min (`BMWUC_CACHE_TTL_S`), at most 60 pages (720 cars) per search (`BMWUC_MAX_PAGES`).
 - Downloaded content is treated as untrusted data: it is parsed as JSON or scanned with regular
