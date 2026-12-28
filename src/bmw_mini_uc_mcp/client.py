@@ -23,6 +23,9 @@ from . import parse
 
 PAGE_URL = os.environ.get("BMWUC_PAGE_URL", "https://www.bmw.be/nl-be/sl/vehiclefinder_uc")
 MINI_PAGE_URL = "https://www.mini.be/nl-be/sl/vehicle_finder"
+# The MINI finder has its own instance with extra cars, e.g. young used MINI Next cars
+# sold by BMW Belgium Luxembourg (issue #3).
+MINI_INSTANCE = "vehicle_finder"
 # Last key seen in the page config (2026-12-28). Only used when the page
 # cannot be read; a fresh key is always tried first.
 FALLBACK_CONFIG = {
@@ -153,8 +156,12 @@ class Client:
         self._cache[key] = (time.monotonic(), data)
         return data
 
-    async def search_page(self, context: dict[str, Any], start: int) -> dict[str, Any]:
-        path = f"/vehiclesearch/search/{{locale}}/{{instance}}?maxResults={PAGE_SIZE}&startIndex={int(start)}"
+    async def search_page(self, context: dict[str, Any], start: int, mini: bool = False) -> dict[str, Any]:
+        """One page of 12 cars from the BMW used-car finder, or from the MINI finder when mini=True."""
+        instance = f"{MINI_INSTANCE}" if mini else "{instance}"
+        path = f"/vehiclesearch/search/{{locale}}/{instance}?maxResults={PAGE_SIZE}&startIndex={int(start)}"
+        if mini:
+            path += "&brand=MINI"
         return await self._call("POST", path, {"searchContext": [context]})
 
     async def dealers(self, category: str) -> list[dict[str, Any]]:
