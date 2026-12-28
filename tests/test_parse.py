@@ -152,3 +152,9 @@ def test_towing_capacity_from_raw_data():
     raw = {"vehicleSpecification": {"technicalAndEmission": {"technicalData": {"otdRawData": [
         {"key": "B_AHLAST_8", "value": "1600"}, {"key": "B_AHLAST_12", "value": "1500"}, {"key": "B_AHLAST_UB", "value": "x"}, "junk"]}}}}
     assert parse.towing(raw) == (1600, None)
+
+
+def test_camera_from_parking_assistant_pack_professional():
+    f = parse.flags([{"name": "Parking Assistant Pack Professional"}], None)
+    assert f["camera_360"]["value"] == "yes"
+    assert parse.flags([{"name": "Parking Assistant Pack"}], None)["camera_360"]["value"] == "not listed"
