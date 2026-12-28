@@ -41,11 +41,13 @@ claude mcp add --scope user bmw-mini-uc -- uv run --directory /path/to/bmw-mini-
 - Search: `POST {baseUrl}/vehiclesearch/search/nl-be/vehiclefinder_uc?maxResults=12&startIndex=N`
   with `{"searchContext":[{"brands":{"value":["BMW","MINI"]}, ...}]}`. The service returns at most
   12 cars per call, so the server pages through all results.
-- Brand, fuel and distance are filtered by the service (`brands`,
-  `degreeOfElectrificationBasedFuelType`, `dealerDistance` with a 2 km margin). The distance filter
+- Brand, fuel, price, km, year and distance are filtered by the service (`brands`,
+  `degreeOfElectrificationBasedFuelType`, `price`, `usedCarData.mileageRanges`,
+  `initialRegistrationDateRanges`, `dealerDistance` with a 2 km margin). Price, km and year are
+  checked again locally in case the service ever drops a filter. The distance filter
   works on the car's physical location: on 2026-12-28 a 50 km search around 2590 returned exactly
-  the same 306 cars as a full scan with local distances (`scripts/compare_distance_filter.py`). Model, price, year,
-  km and the exact radius are filtered locally. The distance is a straight line from the postcode
+  the same 306 cars as a full scan with local distances (`scripts/compare_distance_filter.py`). Model and the exact radius
+  are filtered locally. The distance is a straight line from the postcode
   centroid to the car's physical location (dealer coordinates from `dealer/showAll`, otherwise the
   dealer's postcode centroid).
 - The same instance holds both BMW Premium Selection and MINI Next cars.
@@ -54,8 +56,9 @@ claude mcp add --scope user bmw-mini-uc -- uv run --directory /path/to/bmw-mini-
 - Downloaded content is treated as untrusted data: it is parsed as JSON or scanned with regular
   expressions, never executed. The config's `baseUrl` is only accepted on BMW-owned hosts.
 
-A search for electric cars within 50 km of a postcode takes about a minute the first time
-(~26 pages); repeats within 15 minutes are instant.
+A search for all electric cars within 50 km of a postcode takes about 50 s the first time (~27
+pages); adding a price, km or year limit cuts that sharply (electric, ≤ 50 km, ≤ € 35,000, 2023+:
+2 calls, 3 s). Repeats within 15 minutes come from the cache.
 
 ## Fragile parts
 
