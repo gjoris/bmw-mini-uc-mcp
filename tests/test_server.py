@@ -173,3 +173,18 @@ def test_main_runs_stdio(monkeypatch):
     monkeypatch.setattr(server.server, "run", lambda: called.append(True))
     server.main()
     assert called == [True]
+
+
+async def test_price_km_year_are_filtered_by_the_service(svc):
+    await server.search_cars(brand="MINI", price_min=10000, price_max=30000, km_max=20000, year_min=2024)
+    ctx = svc.bodies[0]["searchContext"][0]
+    assert ctx["price"] == [{"minValue": {"amount": 10000, "currency": "EUR"}, "maxValue": {"amount": 30000, "currency": "EUR"}}]
+    assert ctx["usedCarData"] == {"mileageRanges": [{"maxValue": 20000}]}
+    assert ctx["initialRegistrationDateRanges"] == [{"minValue": "2024-01-01"}]
+
+
+async def test_single_sided_price_filter(svc):
+    await server.search_cars(brand="MINI", price_max=30000)
+    assert svc.bodies[0]["searchContext"][0]["price"] == [{"maxValue": {"amount": 30000, "currency": "EUR"}}]
+    await server.search_cars(brand="MINI", price_min=5)
+    assert svc.bodies[1]["searchContext"][0]["price"] == [{"minValue": {"amount": 5, "currency": "EUR"}}]
