@@ -11,7 +11,7 @@ Unofficial. Not affiliated with BMW AG or BMW Belux.
 | Tool | What it does |
 |------|--------------|
 | `search_cars` | Filters: `brand` (BMW/MINI/both), `model` (text, e.g. `i4`, `iX1`, `Aceman`), `fuel` (`elektrisch`, `benzine`, `diesel`, `phev`), `price_min`/`price_max` (EUR incl. VAT), `year_min` (first registration), `km_max`, `postcode` + `radius_km`. Returns price, km, registration, WLTP range, battery state of health, warranty, dealer, distance and a detail URL. |
-| `get_car` | One car by id (from `search_cars`), document id or detail URL: full equipment list, flags for **heat pump**, **tow hitch** and **360° camera** (with the option lines that triggered them), warranty programme and months, Car-Pass link, charging data. |
+| `get_car` | One car by id (from `search_cars`), document id or detail URL: full equipment list, flags for **heat pump**, **tow hitch** (`yes`/`prepared`/`not listed`) and **360° camera** (with the option lines that triggered them), towing capacity, warranty programme and months, Car-Pass link, charging data. |
 
 ## Install
 
@@ -67,9 +67,12 @@ A search for electric cars within 50 km of a postcode takes about a minute the f
   open on bmw.be). Checked in headless Chrome on 2026-12-28; the URL scheme comes from the site's
   router and can change. Re-check with `python scripts/check_detail_url.py <url>`.
 - **Bot protection.** bmw.be resets connections from clients that do not send browser-like headers.
-- **Equipment flags.** A heat pump or tow hitch does not appear as an option in the data, so those
-  flags are almost always `not listed` — which does not mean absent. The 360° camera flag is derived
-  from "Parking Assistant Plus" / "Parking Assistant Pack Plus".
+- **Equipment flags.** A tow hitch is listed as an option (`S03AC`/`S0235` "Aanhangwagenkoppeling",
+  on ~40% of the electric cars); `prepared` means only the preparation (`S08SL`). The homologated
+  towing capacity comes from the raw technical data (`towing_braked_kg`, `towing_unbraked_kg`). A
+  heat pump is only listed as `S04T9` "Warmtepomp" (seen on the MINI Cooper SE F56); for other models
+  `not listed` does not mean absent. The 360° camera flag is derived from "Parking Assistant Plus" /
+  "Parking Assistant Pack Plus".
 - **Undocumented API.** Field names (`offerPrices[buNo].offerGrossPrice`, `warrantyInfo`, …) can
   change without notice.
 
