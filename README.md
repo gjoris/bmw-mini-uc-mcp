@@ -58,9 +58,10 @@ A search for electric cars within 50 km of a postcode takes about a minute the f
 - **API key / page config.** The key and the config shape come from the page. If BMW changes the
   markup or the CDN blocks the page request, the server falls back to the last known key, which
   works only as long as BMW does not rotate it.
-- **Detail URL.** `https://www.bmw.be/nl-be/sl/vehiclefinder_uc#/details/<vssId>/<buNo>` is derived
-  from the site's router code (`/details/:id/:buno?`, hash routing) and has not been checked in a
-  browser.
+- **Detail URL.** BMW cars: `https://www.bmw.be/nl-be/sl/vehiclefinder_uc#/details/<vssId>/<buNo>`,
+  MINI cars: `https://www.mini.be/nl-be/sl/vehicle_finder#/details/<vssId>/<buNo>` (a MINI does not
+  open on bmw.be). Checked in headless Chrome on 2026-12-28; the URL scheme comes from the site's
+  router and can change. Re-check with `python scripts/check_detail_url.py <url>`.
 - **Bot protection.** bmw.be resets connections from clients that do not send browser-like headers.
 - **Equipment flags.** A heat pump or tow hitch does not appear as an option in the data, so those
   flags are almost always `not listed` — which does not mean absent. The 360° camera flag is derived
