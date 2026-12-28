@@ -39,10 +39,17 @@ FLAG_PATTERNS = {
         re.I,
     ),
 }
+TOW_PREPARATION = re.compile(r"voorbereiding|preparation|vorbereitung|pr[ée]paration|prepared", re.I)
 FLAG_NOTES = {
     "camera_360": "derived: BMW/MINI 'Parking Assistant Plus'/'Parking Assistant Pack Plus' include Surround/Top View",
-    "heat_pump": "the data service does not list a heat pump as option; check with the dealer",
-    "tow_hitch": "a tow hitch is rarely listed for electric BMW/MINI; check with the dealer",
+    "heat_pump": (
+        "only listed as option S04T9 'Warmtepomp' (seen on the MINI Cooper SE F56); for other models "
+        "'not listed' does not mean absent: check with the dealer"
+    ),
+    "tow_hitch": (
+        "listed as option (e.g. S03AC/S0235 'Aanhangwagenkoppeling'); 'prepared' = only the preparation "
+        "(S08SL); see technical.towing_braked_kg for the homologated towing capacity"
+    ),
 }
 
 
@@ -180,8 +187,23 @@ def flags(eq: list[dict[str, Any]], free_text: str | None) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for key, pat in FLAG_PATTERNS.items():
         hits = sorted({ln for ln in lines if pat.search(ln)})
-        out[key] = {"value": "yes" if hits else "not listed", "evidence": hits[:5], "note": FLAG_NOTES[key]}
+        value = "yes" if hits else "not listed"
+        if key == "tow_hitch" and hits:
+            fitted = [ln for ln in hits if not TOW_PREPARATION.search(ln)]
+            value, hits = ("yes", fitted) if fitted else ("prepared", hits)
+        out[key] = {"value": value, "evidence": hits[:5], "note": FLAG_NOTES[key]}
     return out
+
+
+def towing(v: dict[str, Any]) -> tuple[int | None, int | None]:
+    """Homologated towing capacity (braked, unbraked) in kg from the raw technical data."""
+    raw = g(v, "vehicleSpecification.technicalAndEmission.technicalData.otdRawData", []) or []
+    vals: dict[str, int] = {}
+    for kv in raw:
+        if isinstance(kv, dict) and str(kv.get("value", "")).isdigit():
+            vals[str(kv.get("key"))] = int(kv["value"])
+    braked = [vals[k] for k in ("B_AHLAST_12", "B_AHLAST_12_GEN", "B_AHLAST_8") if k in vals]
+    return (max(braked) if braked else None), vals.get("B_AHLAST_UB")
 
 
 def detail(v: dict[str, Any]) -> dict[str, Any]:
@@ -214,6 +236,8 @@ def detail(v: dict[str, Any]) -> dict[str, Any]:
             "doors": _int(t.get("doorCount")),
             "curb_weight_eu_kg": _int(t.get("curbWeightEU")),
             "max_total_weight_kg": _int(g(t, "maxTotalWeight.kg")),
+            "towing_braked_kg": towing(v)[0],
+            "towing_unbraked_kg": towing(v)[1],
         },
         "equipment": eq,
         "dealer_free_text": free,
