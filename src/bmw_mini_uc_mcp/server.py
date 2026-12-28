@@ -15,9 +15,10 @@ from .client import PAGE_SIZE, ApiError, Client
 
 BRANDS = ("BMW", "MINI")
 DEALER_CATEGORY = {"BMW": "BM", "MINI": "MI"}
-# The service's own distance filter is applied with a margin and then refined
-# with our own straight-line distance from the car's physical location.
-SERVER_RADIUS_MARGIN_KM = 20
+# The service's own distance filter works on the car's physical location and
+# matched a full scan exactly (scripts/compare_distance_filter.py, 2026-12-28).
+# A small margin absorbs coordinate differences; the exact radius is applied locally.
+SERVER_RADIUS_MARGIN_KM = 2
 MAX_PAGES = int(os.environ.get("BMWUC_MAX_PAGES", "60"))  # 60 x 12 = 720 cars per search
 UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
 DOC_RE = re.compile(r"^(\d{5,9}-\d{5,9}|[A-Z0-9]{17})$")
